@@ -1,0 +1,2785 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>便當訂餐與收費管理系統 V1.2</title>
+
+<script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: "Microsoft JhengHei", sans-serif;
+    background: #f3f5f8;
+    color: #333;
+}
+
+button, input, select, textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+    border: 0;
+    border-radius: 6px;
+    padding: 9px 14px;
+    background: #3978c5;
+    color: white;
+}
+
+button:hover {
+    opacity: 0.85;
+}
+
+button.secondary {
+    background: #6c757d;
+}
+
+button.success {
+    background: #26965e;
+}
+
+button.danger {
+    background: #d9534f;
+}
+
+button.warning {
+    background: #e3a12b;
+    color: #222;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 9px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    background: white;
+}
+
+textarea {
+    min-height: 70px;
+    resize: vertical;
+}
+
+label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+.app-header {
+    background: #315b83;
+    color: white;
+    padding: 18px 22px;
+}
+
+.app-header h1 {
+    margin: 0;
+    font-size: 22px;
+}
+
+.app-header small {
+    display: block;
+    margin-top: 6px;
+    opacity: 0.85;
+}
+
+.main-layout {
+    display: flex;
+    min-height: calc(100vh - 75px);
+}
+
+.sidebar {
+    width: 190px;
+    flex-shrink: 0;
+    background: #263b50;
+    padding: 15px 10px;
+}
+
+.sidebar button {
+    width: 100%;
+    text-align: left;
+    margin-bottom: 7px;
+    background: transparent;
+    color: #e8edf2;
+    padding: 12px;
+}
+
+.sidebar button.active {
+    background: #3978c5;
+    color: white;
+}
+
+.content {
+    flex: 1;
+    min-width: 0;
+    padding: 22px;
+}
+
+.page-title {
+    font-size: 23px;
+    font-weight: bold;
+    margin-bottom: 18px;
+}
+
+.panel {
+    background: white;
+    border-radius: 10px;
+    padding: 18px;
+    margin-bottom: 18px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.panel h3 {
+    margin-top: 0;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 14px;
+}
+
+.stat-card {
+    background: white;
+    border-radius: 10px;
+    padding: 18px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.stat-card .stat-title {
+    color: #777;
+    font-size: 14px;
+}
+
+.stat-card .stat-value {
+    font-size: 27px;
+    font-weight: bold;
+    margin-top: 8px;
+    color: #315b83;
+}
+
+.toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.toolbar input,
+.toolbar select {
+    width: auto;
+    min-width: 150px;
+}
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 600px;
+}
+
+th, td {
+    padding: 11px 9px;
+    border-bottom: 1px solid #e5e5e5;
+    text-align: left;
+}
+
+th {
+    background: #eef2f6;
+    white-space: nowrap;
+}
+
+td.actions {
+    white-space: nowrap;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 14px;
+}
+
+.form-group {
+    margin-bottom: 12px;
+}
+
+.tag {
+    display: inline-block;
+    padding: 4px 8px;
+    border-radius: 5px;
+    background: #e9eef5;
+    font-size: 13px;
+    margin: 2px;
+}
+
+.tag.green {
+    background: #d9f2e3;
+    color: #237b48;
+}
+
+.tag.red {
+    background: #f8dddd;
+    color: #a52d2d;
+}
+
+.empty {
+    text-align: center;
+    color: #999;
+    padding: 30px;
+}
+
+.price {
+    color: #d35435;
+    font-weight: bold;
+}
+
+.modal-mask {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: rgba(0,0,0,0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 15px;
+}
+
+.modal {
+    background: white;
+    width: 100%;
+    max-width: 600px;
+    max-height: 90vh;
+    overflow-y: auto;
+    border-radius: 12px;
+    padding: 22px;
+}
+
+.modal h3 {
+    margin-top: 0;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 18px;
+}
+
+.item-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 10px;
+}
+
+.item-card {
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 12px;
+    background: white;
+}
+
+.item-card strong {
+    display: block;
+    margin-bottom: 8px;
+}
+
+.item-card button {
+    width: 100%;
+    margin-top: 8px;
+}
+
+.status-paid {
+    color: #26965e;
+    font-weight: bold;
+}
+
+.status-unpaid {
+    color: #d9534f;
+    font-weight: bold;
+}
+
+.notice {
+    background: #fff5d9;
+    border-left: 4px solid #e3a12b;
+    padding: 12px;
+    margin-bottom: 15px;
+    border-radius: 5px;
+}
+
+@media (max-width: 700px) {
+
+
+
+    .main-layout {
+        display: block;
+    }
+
+    .sidebar {
+        width: 100%;
+        display: flex;
+        overflow-x: auto;
+        padding: 8px;
+    }
+
+    .sidebar button {
+        width: auto;
+        min-width: 90px;
+        margin: 0 4px;
+        text-align: center;
+        white-space: nowrap;
+    }
+
+    .content {
+        padding: 12px;
+    }
+
+    .toolbar input,
+    .toolbar select {
+        width: 100%;
+    }
+}
+
+/* ================================
+   V1.3 卡片式訂餐介面
+================================ */
+
+/* 訂餐區塊 */
+.order-builder {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 320px;
+    gap: 18px;
+    align-items: start;
+}
+
+.order-main {
+    min-width: 0;
+}
+
+/* 選擇步驟 */
+.order-step {
+    background: white;
+    border-radius: 10px;
+    padding: 16px;
+    margin-bottom: 15px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.order-step h3 {
+    margin-top: 0;
+}
+
+/* 學生選擇卡片 */
+.student-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(125px, 1fr));
+    gap: 9px;
+}
+
+.student-card {
+    padding: 12px;
+    border: 2px solid #e2e6eb;
+    border-radius: 9px;
+    background: white;
+    color: #333;
+    text-align: center;
+    min-height: 62px;
+}
+
+.student-card.active {
+    border-color: #3978c5;
+    background: #eaf3ff;
+    color: #245b99;
+    font-weight: bold;
+}
+
+/* 店家選擇卡片 */
+.store-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+    gap: 10px;
+}
+
+.store-card {
+    padding: 15px 10px;
+    border: 2px solid #e2e6eb;
+    border-radius: 9px;
+    background: white;
+    color: #333;
+    text-align: center;
+}
+
+.store-card.active {
+    border-color: #26965e;
+    background: #e8f7ee;
+    color: #237b48;
+    font-weight: bold;
+}
+
+/* 餐點卡片 */
+.menu-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
+    gap: 11px;
+}
+
+.menu-card {
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    padding: 13px;
+    background: white;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.menu-card.selected {
+    border: 2px solid #3978c5;
+    background: #f0f6ff;
+}
+
+.menu-card .menu-name {
+    font-weight: bold;
+    font-size: 16px;
+}
+
+.menu-card .menu-category {
+    color: #777;
+    font-size: 12px;
+}
+
+.menu-card .menu-price {
+    color: #d35435;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.menu-card button {
+    width: 100%;
+}
+
+/* 數量加減 */
+.quantity-control {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+}
+
+.quantity-control button {
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    font-size: 20px;
+}
+
+.quantity-control strong {
+    min-width: 25px;
+    text-align: center;
+    font-size: 18px;
+}
+
+/* 購物車 */
+.order-cart {
+    position: sticky;
+    top: 15px;
+    background: white;
+    border-radius: 10px;
+    padding: 16px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+.cart-row {
+    padding: 11px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.cart-row:last-child {
+    border-bottom: 0;
+}
+
+.cart-row-name {
+    font-weight: bold;
+    margin-bottom: 6px;
+}
+
+.cart-total {
+    font-size: 24px;
+    font-weight: bold;
+    color: #d35435;
+    text-align: right;
+    margin: 15px 0;
+}
+
+.cart-empty {
+    text-align: center;
+    color: #999;
+    padding: 25px 5px;
+}
+
+.order-note {
+    margin-top: 12px;
+}
+
+/* 響應式 */
+@media (max-width: 900px) {
+    .order-builder {
+        grid-template-columns: 1fr;
+    }
+
+    .order-cart {
+        position: static;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div id="app">
+
+    <header class="app-header">
+        <h1>🍱 便當訂餐與收費管理系統</h1>
+        <small>V1.2｜班級訂餐・學生管理・個別收費</small>
+    </header>
+
+    <div class="main-layout">
+
+        <!-- 左側功能選單 -->
+        <nav class="sidebar">
+
+            <button
+                v-for="tab in tabs"
+                :key="tab.id"
+                :class="{ active: currentTab === tab.id }"
+                @click="currentTab = tab.id">
+                {{ tab.icon }} {{ tab.name }}
+            </button>
+
+        </nav>
+
+        <!-- 主畫面 -->
+        <main class="content">
+
+            <!-- 首頁 -->
+            <section v-if="currentTab === 'home'">
+
+                <div class="page-title">系統總覽</div>
+
+                <div class="grid">
+
+                    <div class="stat-card">
+                        <div class="stat-title">店家數量</div>
+                        <div class="stat-value">{{ stores.length }}</div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-title">學生人數</div>
+                        <div class="stat-value">{{ students.length }}</div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-title">訂單筆數</div>
+                        <div class="stat-value">{{ orders.length }}</div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-title">訂單總金額</div>
+                        <div class="stat-value price">
+                            ${{ totalAmount }}
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-title">已收金額</div>
+                        <div class="stat-value status-paid">
+                            ${{ paidAmount }}
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-title">未收金額</div>
+                        <div class="stat-value status-unpaid">
+                            ${{ unpaidAmount }}
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="panel" style="margin-top:20px">
+                    <h3>今日訂餐狀況</h3>
+                    <p>日期：{{ today }}</p>
+                    <p>今日訂單：{{ todayOrders.length }} 筆</p>
+                    <p>今日金額：${{ todayAmount }}</p>
+                </div>
+
+            </section>
+
+            <!-- 店家菜單 -->
+            <section v-if="currentTab === 'stores'">
+
+                <div class="page-title">店家與菜單管理</div>
+
+                <div class="toolbar">
+                    <input
+                        v-model="storeSearch"
+                        placeholder="搜尋店家名稱">
+
+                    <button @click="showStoreForm()">
+                        ＋ 新增店家
+                    </button>
+                </div>
+
+                <div class="panel"
+                    v-for="store in filteredStores"
+                    :key="store.id">
+
+                    <h3>{{ store.name }}</h3>
+
+                    <p>
+                        電話：
+                        {{ (store.phone || []).join(" / ") }}
+                    </p>
+
+                    <p v-if="store.line">
+                        LINE：{{ store.line }}
+                    </p>
+
+                    <p v-for="rule in (store.rules || [])" :key="rule">
+                        <span class="tag">{{ rule }}</span>
+                    </p>
+
+                    <div class="toolbar">
+                        <button @click="selectedStoreId = store.id">
+                            查看菜單
+                        </button>
+
+                        <button class="secondary"
+                            @click="showStoreForm(store)">
+                            編輯店家
+                        </button>
+                    </div>
+
+                    <div v-if="selectedStoreId === store.id">
+
+                        <input
+                            v-model="menuSearch"
+                            placeholder="搜尋餐點名稱">
+
+						<button @click="addMenuItem(store)">
+							＋ 新增餐點
+						</button>
+
+                        <div class="table-wrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>分類</th>
+                                        <th>餐點</th>
+                                        <th>價格</th>
+                                        <th>操作</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody>
+                                    <tr
+                                        v-for="item in filteredItems(store)"
+                                        :key="item.id">
+
+                                        <td>{{ item.category }}</td>
+                                        <td>
+                                            {{ item.name }}
+                                            <small v-if="item.note">
+                                                （{{ item.note }}）
+                                            </small>
+                                        </td>
+                                        <td class="price">
+                                            ${{ item.price }}
+                                        </td>
+                                        <td class="actions">
+                                            <button
+                                                class="secondary"
+                                                @click="editMenuItem(store, item)">
+                                                編輯
+                                            </button>
+
+											<button
+												class="danger"
+												@click="deleteMenuItem(store, item)">
+												刪除
+											</button>
+
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- 學生管理 -->
+            <section v-if="currentTab === 'students'">
+
+                <div class="page-title">學生資料管理</div>
+
+                <div class="toolbar">
+                    <input
+                        v-model="studentSearch"
+                        placeholder="搜尋學生姓名">
+
+                    <button @click="showStudentForm()">
+                        ＋ 新增學生
+                    </button>
+                </div>
+
+                <div class="panel">
+
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>姓名</th>
+                                    <th>班級</th>
+                                    <th>備註</th>
+                                    <th>操作</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                <tr
+                                    v-for="student in filteredStudents"
+                                    :key="student.id">
+
+                                    <td>{{ student.name }}</td>
+                                    <td>{{ student.className || "-" }}</td>
+                                    <td>{{ student.note || "-" }}</td>
+                                    <td class="actions">
+                                        <button
+                                            class="secondary"
+                                            @click="showStudentForm(student)">
+                                            編輯
+                                        </button>
+
+                                        <button
+                                            class="danger"
+                                            @click="deleteStudent(student)">
+                                            刪除
+                                        </button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div v-if="filteredStudents.length === 0"
+                        class="empty">
+                        尚無學生資料
+                    </div>
+
+                </div>
+
+            </section>
+
+			 <!-- 訂餐管理 -->
+			<section v-if="currentTab === 'orders'">
+
+				<div class="page-title">🍱 訂餐管理</div>
+
+				<!-- 新增訂餐區 -->
+				<div class="panel">
+
+					<h3>🛒 新增訂餐</h3>
+
+					<div class="notice">
+						請依序選擇學生、店家及餐點，最後確認購物車並送出訂單。
+					</div>
+
+					<div class="order-builder">
+
+						<!-- 左側：選擇區 -->
+						<div class="order-main">
+
+							<!-- 1. 選擇學生 -->
+							<div class="order-step">
+
+								<h3>① 選擇學生</h3>
+
+								<input
+									v-model="studentSearch"
+									placeholder="搜尋學生姓名或班級"
+									style="margin-bottom:12px">
+
+								<div class="student-cards">
+
+									<button
+										v-for="student in filteredStudents"
+										:key="student.id"
+										class="student-card"
+										:class="{
+											active: orderStudentId === student.id
+										}"
+										@click="selectOrderStudent(student)">
+
+										<strong>{{ student.name }}</strong>
+
+										<div style="font-size:12px;color:#777">
+											{{ student.className || "未設定班級" }}
+										</div>
+
+									</button>
+
+								</div>
+
+								<div
+									v-if="filteredStudents.length === 0"
+									class="empty">
+									找不到學生資料
+								</div>
+
+								<p v-if="selectedOrderStudent">
+									<span class="tag green">
+										已選擇：{{ selectedOrderStudent.name }}
+									</span>
+								</p>
+
+							</div>
+
+							<!-- 2. 選擇店家 -->
+							<div class="order-step">
+
+								<h3>② 選擇店家</h3>
+
+								<div class="store-cards">
+
+									<button
+										v-for="store in stores"
+										:key="store.id"
+										class="store-card"
+										:class="{
+											active: orderStoreId === store.id
+										}"
+										@click="selectOrderStore(store)">
+
+										🍱
+										<div style="margin-top:6px">
+											<strong>{{ store.name }}</strong>
+										</div>
+
+										<div style="font-size:12px;color:#777">
+											{{ (store.items || []).length }} 種餐點
+										</div>
+
+									</button>
+
+								</div>
+
+								<p v-if="selectedOrderStore">
+									<span class="tag green">
+										已選擇：{{ selectedOrderStore.name }}
+									</span>
+								</p>
+
+							</div>
+
+							<!-- 3. 選擇餐點 -->
+							<div
+								class="order-step"
+								v-if="selectedOrderStore">
+
+								<h3>③ 選擇餐點</h3>
+
+								<input
+									v-model="orderMenuSearch"
+									placeholder="搜尋餐點名稱或分類"
+									style="margin-bottom:12px">
+
+								<div class="menu-cards">
+
+									<div
+										v-for="item in filteredOrderMenu"
+										:key="item.id"
+										class="menu-card">
+
+										<div class="menu-category">
+											{{ item.category || "其他" }}
+										</div>
+
+										<div class="menu-name">
+											{{ item.name }}
+										</div>
+
+										<div
+											v-if="item.note"
+											style="font-size:12px;color:#777">
+											{{ item.note }}
+										</div>
+
+										<div class="menu-price">
+											${{ item.price }}
+										</div>
+
+										<button
+											class="success"
+											@click="addToOrderCart(item)">
+											＋ 加入購物車
+										</button>
+
+									</div>
+
+								</div>
+
+								<div
+									v-if="filteredOrderMenu.length === 0"
+									class="empty">
+									找不到符合條件的餐點
+								</div>
+
+							</div>
+
+						</div>
+
+						<!-- 右側：購物車 -->
+						<div class="order-cart">
+
+							<h3>🛒 購物車</h3>
+
+							<div v-if="!orderCart.length" class="cart-empty">
+								<div style="font-size:35px">🛍️</div>
+								尚未選擇餐點
+							</div>
+
+							<div v-else>
+
+								<div
+									v-for="item in orderCart"
+									:key="item.itemId"
+									class="cart-row">
+
+									<div class="cart-row-name">
+										{{ item.name }}
+									</div>
+
+									<div style="font-size:13px;color:#777">
+										單價：${{ item.price }}
+									</div>
+
+									<div class="quantity-control">
+
+										<button
+											class="secondary"
+											@click="changeOrderCartQuantity(item, -1)">
+											−
+										</button>
+
+										<strong>{{ item.quantity }}</strong>
+
+										<button
+											@click="changeOrderCartQuantity(item, 1)">
+											＋
+										</button>
+
+									</div>
+
+									<div style="text-align:right;margin-top:7px">
+										小計：
+										<strong class="price">
+											${{ item.price * item.quantity }}
+										</strong>
+									</div>
+
+									<button
+										class="danger"
+										style="width:100%;margin-top:8px"
+										@click="removeFromOrderCart(item)">
+										移除
+									</button>
+
+								</div>
+
+								<div class="cart-total">
+									合計：${{ orderCartTotal }}
+								</div>
+
+								<div style="color:#777;text-align:right">
+									共 {{ orderCartQuantity }} 份餐點
+								</div>
+
+								<div class="form-group" style="margin-top:15px">
+
+									<label>訂餐日期</label>
+
+									<input
+										type="date"
+										v-model="orderDraftDate">
+
+								</div>
+
+								<button
+									class="success"
+									style="width:100%;padding:13px"
+									:disabled="!selectedOrderStudent || !orderCart.length"
+									@click="submitOrderCart">
+
+									確認送出訂單
+
+								</button>
+
+								<button
+									class="secondary"
+									style="width:100%;margin-top:8px"
+									@click="clearOrderCart">
+
+									清空購物車
+
+								</button>
+
+							</div>
+
+						</div>
+
+					</div>
+
+				</div>
+
+				<!-- 原有訂單紀錄 -->
+				<div class="page-title" style="font-size:19px">
+					📋 訂單紀錄
+				</div>
+
+				<div class="toolbar">
+
+					<input
+						type="date"
+						v-model="orderDateFilter">
+
+					<button
+						class="secondary"
+						@click="orderDateFilter = ''">
+						顯示全部
+					</button>
+
+				</div>
+
+				<div class="panel">
+
+					<div class="table-wrap">
+
+						<table>
+
+							<thead>
+								<tr>
+									<th>日期</th>
+									<th>學生</th>
+									<th>店家</th>
+									<th>餐點內容</th>
+									<th>金額</th>
+									<th>收款</th>
+									<th>操作</th>
+								</tr>
+							</thead>
+
+							<tbody>
+
+								<tr
+									v-for="order in filteredOrders"
+									:key="order.id">
+
+									<td>{{ order.date }}</td>
+
+									<td>
+										{{ order.studentName || studentName(order.studentId) }}
+									</td>
+
+									<td>{{ order.storeName }}</td>
+
+									<td>
+										{{ order.itemName }} × {{ order.quantity }}
+									</td>
+
+									<td class="price">
+										${{ order.total }}
+									</td>
+
+									<td>
+
+										<span
+											:class="order.paid ? 'status-paid' : 'status-unpaid'">
+
+											{{ order.paid ? "已收款" : "未收款" }}
+
+										</span>
+
+									</td>
+
+									<td class="actions">
+
+										<button
+											class="secondary"
+											@click="editOrder(order)">
+											編輯
+										</button>
+
+										<button
+											:class="order.paid ? 'warning' : 'success'"
+											@click="toggleOrderPaid(order)">
+
+											{{ order.paid ? "取消收款" : "收款" }}
+
+										</button>
+
+										<button
+											class="danger"
+											@click="deleteOrder(order)">
+											刪除
+										</button>
+
+									</td>
+
+								</tr>
+
+							</tbody>
+
+						</table>
+
+					</div>
+
+					<div
+						v-if="filteredOrders.length === 0"
+						class="empty">
+
+						尚無訂餐紀錄
+
+					</div>
+
+				</div>
+
+			</section>
+
+            <!-- 個別結算 -->
+            <section v-if="currentTab === 'settlement'">
+
+                <div class="page-title">學生個別結算</div>
+
+                <div class="toolbar">
+                    <input type="date" v-model="settlementStart">
+                    <span>至</span>
+                    <input type="date" v-model="settlementEnd">
+
+                    <button @click="resetSettlementDate">
+                        重設日期
+                    </button>
+                </div>
+
+                <div class="panel">
+
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>學生</th>
+                                    <th>訂餐筆數</th>
+                                    <th>應收金額</th>
+                                    <th>已收金額</th>
+                                    <th>未收金額</th>
+                                    <th>操作</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                <tr
+                                    v-for="row in settlementRows"
+                                    :key="row.student.id">
+
+                                    <td>{{ row.student.name }}</td>
+                                    <td>{{ row.count }}</td>
+                                    <td>${{ row.total }}</td>
+                                    <td class="status-paid">${{ row.paid }}</td>
+                                    <td class="status-unpaid">${{ row.unpaid }}</td>
+                                    <td>
+                                        <button
+                                            @click="showStudentSettlement(row.student)">
+                                            詳細
+                                        </button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- 資料管理 -->
+            <section v-if="currentTab === 'data'">
+
+                <div class="page-title">資料管理與備份</div>
+
+                <div class="panel">
+                    <h3>資料來源狀態</h3>
+
+                    <p>菜單資料：{{ stores.length }} 家店</p>
+                    <p>學生資料：{{ students.length }} 人</p>
+                    <p>訂單資料：{{ orders.length }} 筆</p>
+
+                    <p>{{ dataStatus }}</p>
+                </div>
+
+                <div class="panel">
+                    <h3>資料備份</h3>
+
+                    <p>匯出目前全部資料，方便日後還原。</p>
+
+                    <button class="success" @click="exportBackup">
+                        匯出完整備份
+                    </button>
+                </div>
+
+                <div class="panel">
+                    <h3>資料還原與匯入</h3>
+
+                    <p>選擇之前匯出的 JSON 備份檔案。</p>
+
+                    <input
+                        type="file"
+                        accept=".json,application/json"
+                        @change="importBackup">
+
+                </div>
+
+                <div class="panel">
+                    <h3>外部資料檔</h3>
+
+                    <p>菜單：data/menu_data.json</p>
+                    <p>學生：data/class_data.json</p>
+                    <p>訂單：data/orders_data.json</p>
+
+                    <button @click="reloadExternalData">
+                        重新讀取外部資料
+                    </button>
+                </div>
+
+            </section>
+
+        </main>
+    </div>
+
+</div>
+
+<!-- Vue 程式碼將從這裡開始 -->
+<script>
+
+Vue.createApp({
+
+    data() {
+        const localDate = () => {
+            const d = new Date();
+            const offset = d.getTimezoneOffset();
+            return new Date(d.getTime() - offset * 60000)
+                .toISOString()
+                .slice(0, 10);
+        };
+
+        return {
+            storageKey: "LunchManager_V12",
+
+            currentTab: "home",
+
+            tabs: [
+                { id: "home", name: "首頁", icon: "🏠" },
+                { id: "stores", name: "店家菜單", icon: "🍱" },
+                { id: "students", name: "學生管理", icon: "👨‍🎓" },
+                { id: "orders", name: "訂餐管理", icon: "📝" },
+                { id: "settlement", name: "個別結算", icon: "💰" },
+                { id: "data", name: "資料管理", icon: "💾" }
+            ],
+
+            stores: [],
+            students: [],
+            orders: [],
+
+            today: localDate(),
+
+            storeSearch: "",
+            studentSearch: "",
+            menuSearch: "",
+            orderDateFilter: "",
+
+            selectedStoreId: "",
+
+			settlementStart: "",
+			settlementEnd: "",
+
+			// V1.3 訂餐介面
+			orderStudentId: "",
+			orderStoreId: "",
+			orderMenuSearch: "",
+			orderCart: [],
+
+			// 訂餐日期
+			orderDraftDate: localDate(),
+
+			dataStatus: "資料尚未載入",
+            isLoading: false
+        };
+    },
+
+    computed: {
+
+        // 今日訂單
+        todayOrders() {
+            return this.orders.filter(order =>
+                order.date === this.today
+            );
+        },
+
+        // 今日訂單金額
+        todayAmount() {
+            return this.todayOrders.reduce(
+                (sum, order) => sum + Number(order.total || 0),
+                0
+            );
+        },
+
+        // 全部訂單金額
+        totalAmount() {
+            return this.orders.reduce(
+                (sum, order) => sum + Number(order.total || 0),
+                0
+            );
+        },
+
+        // 已收款
+        paidAmount() {
+            return this.orders
+                .filter(order => order.paid)
+                .reduce(
+                    (sum, order) => sum + Number(order.total || 0),
+                    0
+                );
+        },
+
+        // 未收款
+        unpaidAmount() {
+            return this.totalAmount - this.paidAmount;
+        },
+
+        // 店家搜尋
+        filteredStores() {
+            const keyword = this.storeSearch.trim().toLowerCase();
+
+            if (!keyword) return this.stores;
+
+            return this.stores.filter(store =>
+                String(store.name || "")
+                    .toLowerCase()
+                    .includes(keyword)
+            );
+        },
+
+        // 學生搜尋
+        filteredStudents() {
+            const keyword = this.studentSearch.trim().toLowerCase();
+
+            if (!keyword) return this.students;
+
+            return this.students.filter(student =>
+                String(student.name || "")
+                    .toLowerCase()
+                    .includes(keyword) ||
+                String(student.className || "")
+                    .toLowerCase()
+                    .includes(keyword)
+            );
+        },
+
+        // 訂單日期搜尋
+        filteredOrders() {
+            if (!this.orderDateFilter) {
+                return this.orders;
+            }
+
+            return this.orders.filter(order =>
+                order.date === this.orderDateFilter
+            );
+        },
+
+		// 目前選擇的學生
+		selectedOrderStudent() {
+			return this.students.find(
+				student => student.id === this.orderStudentId
+			) || null;
+		},
+
+		// 目前選擇的店家
+		selectedOrderStore() {
+			return this.stores.find(
+				store => store.id === this.orderStoreId
+			) || null;
+		},
+
+		// 搜尋目前店家的餐點
+		filteredOrderMenu() {
+
+			if (!this.selectedOrderStore) {
+				return [];
+			}
+
+			const items = this.selectedOrderStore.items || [];
+			const keyword = this.orderMenuSearch.trim().toLowerCase();
+
+			if (!keyword) {
+				return items;
+			}
+
+			return items.filter(item =>
+				String(item.name || "").toLowerCase().includes(keyword) ||
+				String(item.category || "").toLowerCase().includes(keyword)
+			);
+		},
+
+		// 購物車總金額
+		orderCartTotal() {
+			return this.orderCart.reduce(
+				(sum, item) =>
+					sum + Number(item.price) * Number(item.quantity),
+				0
+			);
+		},
+
+		// 購物車總數量
+		orderCartQuantity() {
+			return this.orderCart.reduce(
+				(sum, item) => sum + Number(item.quantity),
+				0
+			);
+		},
+
+        // 學生結算資料
+        settlementRows() {
+            return this.students.map(student => {
+
+                const studentOrders = this.orders.filter(order => {
+
+                    if (order.studentId !== student.id) {
+                        return false;
+                    }
+
+                    if (
+                        this.settlementStart &&
+                        order.date < this.settlementStart
+                    ) {
+                        return false;
+                    }
+
+                    if (
+                        this.settlementEnd &&
+                        order.date > this.settlementEnd
+                    ) {
+                        return false;
+                    }
+
+                    return true;
+                });
+
+                const total = studentOrders.reduce(
+                    (sum, order) =>
+                        sum + Number(order.total || 0),
+                    0
+                );
+
+                const paid = studentOrders
+                    .filter(order => order.paid)
+                    .reduce(
+                        (sum, order) =>
+                            sum + Number(order.total || 0),
+                        0
+                    );
+
+                return {
+                    student,
+                    count: studentOrders.length,
+                    total,
+                    paid,
+                    unpaid: total - paid
+                };
+            });
+        }
+    },
+
+    async mounted() {
+        await this.initializeData();
+    },
+
+    methods: {
+
+        // 產生不重複 ID
+        createId(prefix = "id") {
+            return prefix + "_" +
+                Date.now().toString(36) + "_" +
+                Math.random().toString(36).slice(2, 8);
+        },
+
+        // 複製資料，避免直接修改原始物件
+        cloneData(data) {
+            return JSON.parse(JSON.stringify(data));
+        },
+
+        // 安全讀取 JSON 檔案
+        async fetchJson(path) {
+            const response = await fetch(path, {
+                cache: "no-store"
+            });
+
+            if (!response.ok) {
+                throw new Error(
+                    "讀取失敗：" + path +
+                    "（HTTP " + response.status + "）"
+                );
+            }
+
+            return await response.json();
+        },
+
+        // 初始化資料
+        async initializeData() {
+
+            this.isLoading = true;
+
+            try {
+
+                const saved = localStorage.getItem(
+                    this.storageKey
+                );
+
+                // 優先使用本機已保存的資料
+                if (saved) {
+
+                    const data = JSON.parse(saved);
+
+                    this.stores = Array.isArray(data.stores)
+                        ? data.stores
+                        : [];
+
+                    this.students = Array.isArray(data.students)
+                        ? data.students
+                        : [];
+
+                    this.orders = Array.isArray(data.orders)
+                        ? data.orders
+                        : [];
+
+                    this.dataStatus =
+                        "已載入本機保存資料，避免覆蓋既有紀錄。";
+
+                } else {
+
+                    // 第一次使用才讀取外部 JSON
+                    await this.loadInitialExternalData();
+
+                }
+
+                this.normalizeAllData();
+
+                this.saveLocalData();
+
+            } catch (error) {
+
+                console.error(error);
+
+                this.dataStatus =
+                    "資料載入發生問題：" + error.message;
+
+                alert(
+                    "資料載入失敗！\n" +
+                    error.message +
+                    "\n請確認 JSON 檔案及資料夾位置。"
+                );
+
+            } finally {
+
+                this.isLoading = false;
+
+            }
+        },
+
+        // 第一次載入外部資料
+        async loadInitialExternalData() {
+
+            const errors = [];
+
+            try {
+
+                const menu = await this.fetchJson(
+                    "./data/menu_data.json"
+                );
+
+                this.stores = Array.isArray(menu)
+                    ? menu
+                    : (menu.stores || []);
+
+            } catch (error) {
+
+                errors.push("菜單：" + error.message);
+
+            }
+
+            try {
+
+                const classes = await this.fetchJson(
+                    "./data/class_data.json"
+                );
+
+                this.students = Array.isArray(classes)
+                    ? classes
+                    : (classes.students || []);
+
+            } catch (error) {
+
+                errors.push("學生：" + error.message);
+
+            }
+
+            try {
+
+                const orderData = await this.fetchJson(
+                    "./data/orders_data.json"
+                );
+
+                this.orders = Array.isArray(orderData)
+                    ? orderData
+                    : (orderData.orders || []);
+
+            } catch (error) {
+
+                errors.push("訂單：" + error.message);
+
+            }
+
+            this.dataStatus = errors.length
+                ? "部分資料載入失敗：" + errors.join("；")
+                : "已成功讀取三個外部 JSON 資料檔。";
+        },
+
+        // 整理資料格式
+        normalizeAllData() {
+
+            this.stores = this.stores.map((store, index) => ({
+                ...store,
+                id: store.id || this.createId("store"),
+                name: store.name || "未命名店家",
+                phone: Array.isArray(store.phone)
+                    ? store.phone
+                    : (store.phone ? [store.phone] : []),
+                rules: Array.isArray(store.rules)
+                    ? store.rules
+                    : [],
+                items: Array.isArray(store.items)
+                    ? store.items.map((item, itemIndex) => ({
+                        ...item,
+                        id: item.id || this.createId("item"),
+                        category: item.category || "其他",
+                        name: item.name || "未命名餐點",
+                        price: Number(item.price || 0)
+                    }))
+                    : []
+            }));
+
+            this.students = this.students.map(student => ({
+                ...student,
+                id: student.id || this.createId("student"),
+                name: student.name || "未命名學生",
+                className: student.className || "",
+                note: student.note || ""
+            }));
+
+            this.orders = this.orders.map(order => ({
+                ...order,
+                id: order.id || this.createId("order"),
+                quantity: Math.max(1, Number(order.quantity || 1)),
+                price: Number(order.price || 0),
+                total: Number(
+                    order.total ??
+                    (Number(order.price || 0) *
+                    Number(order.quantity || 1))
+                ),
+                paid: Boolean(order.paid)
+            }));
+        },
+
+        // 保存至 LocalStorage
+        saveLocalData() {
+
+            const data = {
+                version: "1.2.0",
+                updatedAt: new Date().toISOString(),
+                stores: this.stores,
+                students: this.students,
+                orders: this.orders
+            };
+
+            try {
+
+                localStorage.setItem(
+                    this.storageKey,
+                    JSON.stringify(data)
+                );
+
+            } catch (error) {
+
+                console.error(error);
+
+                alert(
+                    "資料保存失敗！可能是瀏覽器儲存空間不足。"
+                );
+            }
+        },
+
+        // 重新讀取外部資料
+        async reloadExternalData() {
+
+            if (!confirm(
+                "重新讀取外部資料？\n\n" +
+                "菜單資料會更新。\n" +
+                "現有學生及訂單資料會保留。"
+            )) {
+                return;
+            }
+
+            try {
+
+                const menu = await this.fetchJson(
+                    "./data/menu_data.json"
+                );
+
+                const newStores = Array.isArray(menu)
+                    ? menu
+                    : menu.stores;
+
+                if (!Array.isArray(newStores)) {
+                    throw new Error("菜單 JSON 格式不正確。");
+                }
+
+                this.stores = newStores;
+
+                this.normalizeAllData();
+
+                this.saveLocalData();
+
+                this.dataStatus =
+                    "已重新讀取外部菜單，學生及訂單資料保留。";
+
+                alert("菜單更新成功！");
+
+            } catch (error) {
+
+                alert("更新失敗：" + error.message);
+
+            }
+        },
+
+        // 篩選店家餐點
+        filteredItems(store) {
+
+            const keyword = this.menuSearch.trim().toLowerCase();
+
+            if (!keyword) return store.items || [];
+
+            return (store.items || []).filter(item =>
+                String(item.name || "")
+                    .toLowerCase()
+                    .includes(keyword) ||
+                String(item.category || "")
+                    .toLowerCase()
+                    .includes(keyword)
+            );
+        },
+
+        // 取得學生姓名
+        studentName(studentId) {
+
+            const student = this.students.find(
+                item => item.id === studentId
+            );
+
+            return student ? student.name : "未知學生";
+        },
+
+        // 新增或修改學生
+        showStudentForm(student = null) {
+
+            const editing = Boolean(student);
+
+            const name = prompt(
+                editing ? "修改學生姓名：" : "請輸入學生姓名：",
+                student ? student.name : ""
+            );
+
+            if (name === null) return;
+
+            if (!name.trim()) {
+                alert("學生姓名不能空白。");
+                return;
+            }
+
+            const className = prompt(
+                "請輸入班級：",
+                student ? student.className : ""
+            );
+
+            if (className === null) return;
+
+            const note = prompt(
+                "備註（可留空）：",
+                student ? student.note : ""
+            );
+
+            if (note === null) return;
+
+            if (editing) {
+
+                const target = this.students.find(
+                    item => item.id === student.id
+                );
+
+                if (!target) return;
+
+                target.name = name.trim();
+                target.className = className.trim();
+                target.note = note.trim();
+
+            } else {
+
+                this.students.push({
+                    id: this.createId("student"),
+                    name: name.trim(),
+                    className: className.trim(),
+                    note: note.trim()
+                });
+
+            }
+
+            this.saveLocalData();
+        },
+
+        // 刪除學生
+        deleteStudent(student) {
+
+            const hasOrders = this.orders.some(
+                order => order.studentId === student.id
+            );
+
+            const message = hasOrders
+                ? "這位學生已有訂餐紀錄。\n刪除學生不會刪除訂單，但訂單將無法顯示學生姓名。\n確定刪除？"
+                : "確定刪除學生「" + student.name + "」？";
+
+            if (!confirm(message)) return;
+
+            this.students = this.students.filter(
+                item => item.id !== student.id
+            );
+
+            this.saveLocalData();
+        },
+
+        // 重設結算日期
+        resetSettlementDate() {
+            this.settlementStart = "";
+            this.settlementEnd = "";
+        },
+
+        // 匯出完整備份
+        exportBackup() {
+
+            const data = {
+                version: "1.2.0",
+                exportedAt: new Date().toISOString(),
+                stores: this.stores,
+                students: this.students,
+                orders: this.orders
+            };
+
+            const blob = new Blob(
+                [JSON.stringify(data, null, 2)],
+                { type: "application/json;charset=utf-8" }
+            );
+
+            const url = URL.createObjectURL(blob);
+
+            const link = document.createElement("a");
+
+            link.href = url;
+
+            link.download =
+                "LunchManager_Backup_" +
+                new Date().toISOString().slice(0, 10) +
+                ".json";
+
+            link.click();
+
+            setTimeout(() => {
+                URL.revokeObjectURL(url);
+            }, 1000);
+        },
+
+        // 匯入完整備份
+        async importBackup(event) {
+
+            const file = event.target.files[0];
+
+            if (!file) return;
+
+            try {
+
+                const text = await file.text();
+                const data = JSON.parse(text);
+
+                if (
+                    !data ||
+                    !Array.isArray(data.stores) ||
+                    !Array.isArray(data.students) ||
+                    !Array.isArray(data.orders)
+                ) {
+                    throw new Error(
+                        "備份檔案格式不正確，必須包含 stores、students、orders。"
+                    );
+                }
+
+                if (!confirm(
+                    "匯入備份會取代目前所有店家、學生及訂單資料。\n\n" +
+                    "請確認已經另外備份目前資料。\n\n" +
+                    "確定繼續嗎？"
+                )) {
+                    return;
+                }
+
+                // 先保存目前資料，以便手動復原
+                const oldData = {
+                    version: "1.2.0",
+                    stores: this.stores,
+                    students: this.students,
+                    orders: this.orders
+                };
+
+                const oldBlob = new Blob(
+                    [JSON.stringify(oldData, null, 2)],
+                    { type: "application/json;charset=utf-8" }
+                );
+
+                const oldUrl = URL.createObjectURL(oldBlob);
+                const oldLink = document.createElement("a");
+
+                oldLink.href = oldUrl;
+                oldLink.download = "LunchManager_ImportBeforeBackup.json";
+                oldLink.click();
+
+                setTimeout(() => {
+                    URL.revokeObjectURL(oldUrl);
+                }, 1000);
+
+                this.stores = data.stores;
+                this.students = data.students;
+                this.orders = data.orders;
+
+                this.normalizeAllData();
+                this.saveLocalData();
+
+                this.dataStatus = "備份資料已成功匯入。";
+
+                alert("資料還原成功！");
+
+            } catch (error) {
+
+                alert("匯入失敗：" + error.message);
+
+            } finally {
+
+                event.target.value = "";
+
+            }
+        },
+
+        // 新增或修改店家
+        showStoreForm(store = null) {
+
+            const editing = Boolean(store);
+
+            const name = prompt(
+                editing ? "修改店家名稱：" : "請輸入店家名稱：",
+                store ? store.name : ""
+            );
+
+            if (name === null) return;
+
+            if (!name.trim()) {
+                alert("店家名稱不能空白。");
+                return;
+            }
+
+            const phoneText = prompt(
+                "請輸入電話，多組電話請用逗號分隔：",
+                store ? (store.phone || []).join(",") : ""
+            );
+
+            if (phoneText === null) return;
+
+            const line = prompt(
+                "LINE 帳號（可留空）：",
+                store ? (store.line || "") : ""
+            );
+
+            if (line === null) return;
+
+            const rulesText = prompt(
+                "店家注意事項，每行一項：",
+                store ? (store.rules || []).join("\n") : ""
+            );
+
+            if (rulesText === null) return;
+
+            if (editing) {
+
+                const target = this.stores.find(
+                    item => item.id === store.id
+                );
+
+                if (!target) return;
+
+                target.name = name.trim();
+
+                target.phone = phoneText
+                    .split(",")
+                    .map(value => value.trim())
+                    .filter(Boolean);
+
+                target.line = line.trim();
+
+                target.rules = rulesText
+                    .split("\n")
+                    .map(value => value.trim())
+                    .filter(Boolean);
+
+            } else {
+
+                this.stores.push({
+                    id: this.createId("store"),
+                    name: name.trim(),
+                    phone: phoneText
+                        .split(",")
+                        .map(value => value.trim())
+                        .filter(Boolean),
+                    line: line.trim(),
+                    rules: rulesText
+                        .split("\n")
+                        .map(value => value.trim())
+                        .filter(Boolean),
+                    items: []
+                });
+
+            }
+
+            this.saveLocalData();
+        },
+
+        // 編輯菜單餐點
+        editMenuItem(store, item) {
+
+            const name = prompt(
+                "餐點名稱：",
+                item.name
+            );
+
+            if (name === null) return;
+
+            if (!name.trim()) {
+                alert("餐點名稱不能空白。");
+                return;
+            }
+
+            const category = prompt(
+                "餐點分類：",
+                item.category || "其他"
+            );
+
+            if (category === null) return;
+
+            const priceText = prompt(
+                "餐點價格：",
+                String(item.price)
+            );
+
+            if (priceText === null) return;
+
+            const price = Number(priceText);
+
+            if (
+                !Number.isFinite(price) ||
+                price < 0
+            ) {
+                alert("價格必須是有效的非負數字。");
+                return;
+            }
+
+            const note = prompt(
+                "餐點備註：",
+                item.note || ""
+            );
+
+            if (note === null) return;
+
+            const target = store.items.find(
+                value => value.id === item.id
+            );
+
+            if (!target) return;
+
+            target.name = name.trim();
+            target.category = category.trim() || "其他";
+            target.price = price;
+            target.note = note.trim();
+
+            this.saveLocalData();
+        },
+		// =====================================
+		// V1.3 卡片式訂餐功能
+		// =====================================
+
+		// 選擇學生
+		selectOrderStudent(student) {
+
+			// 如果更換學生，而且購物車已有餐點
+			if (
+				this.orderStudentId &&
+				this.orderStudentId !== student.id &&
+				this.orderCart.length > 0
+			) {
+
+				const confirmed = confirm(
+					"更換學生會清空目前購物車，確定要更換嗎？"
+				);
+
+				if (!confirmed) {
+					return;
+				}
+
+				this.orderCart = [];
+			}
+
+			this.orderStudentId = student.id;
+		},
+
+
+		// 選擇店家
+		selectOrderStore(store) {
+
+			// 如果更換店家，而且購物車已有餐點
+			if (
+				this.orderStoreId &&
+				this.orderStoreId !== store.id &&
+				this.orderCart.length > 0
+			) {
+
+				const confirmed = confirm(
+					"更換店家會清空目前購物車，確定要更換嗎？"
+				);
+
+				if (!confirmed) {
+					return;
+				}
+
+				this.orderCart = [];
+			}
+
+			this.orderStoreId = store.id;
+
+			// 清除餐點搜尋文字
+			this.orderMenuSearch = "";
+		},
+
+
+		// 加入購物車
+		addToOrderCart(item) {
+
+			if (!this.selectedOrderStore) {
+				alert("請先選擇店家！");
+				return;
+			}
+
+			// 檢查購物車是否已有相同餐點
+			const existing = this.orderCart.find(
+				cartItem => cartItem.itemId === item.id
+			);
+
+			if (existing) {
+
+				// 已存在就增加數量
+				existing.quantity++;
+
+			} else {
+
+				// 新增餐點
+				this.orderCart.push({
+
+					itemId: item.id,
+
+					name: item.name,
+
+					category: item.category || "其他",
+
+					storeId: this.selectedOrderStore.id,
+
+					storeName: this.selectedOrderStore.name,
+
+					price: Number(item.price) || 0,
+
+					quantity: 1,
+
+					note: item.note || ""
+
+				});
+
+			}
+
+		},
+
+
+		// 調整購物車數量
+		changeOrderCartQuantity(item, amount) {
+
+			const target = this.orderCart.find(
+				cartItem => cartItem.itemId === item.itemId
+			);
+
+			if (!target) {
+				return;
+			}
+
+			target.quantity += amount;
+
+			// 最少保留一份
+			if (target.quantity < 1) {
+				target.quantity = 1;
+			}
+
+		},
+
+
+		// 移除購物車餐點
+		removeFromOrderCart(item) {
+
+			this.orderCart = this.orderCart.filter(
+				cartItem => cartItem.itemId !== item.itemId
+			);
+
+		},
+
+
+		// 清空購物車
+		clearOrderCart() {
+
+			if (this.orderCart.length === 0) {
+				return;
+			}
+
+			const confirmed = confirm(
+				"確定要清空目前購物車嗎？"
+			);
+
+			if (!confirmed) {
+				return;
+			}
+
+			this.orderCart = [];
+
+		},
+
+
+		// 送出購物車訂單
+		submitOrderCart() {
+
+			// 檢查學生
+			if (!this.selectedOrderStudent) {
+				alert("請先選擇學生！");
+				return;
+			}
+
+			// 檢查店家
+			if (!this.selectedOrderStore) {
+				alert("請先選擇店家！");
+				return;
+			}
+
+			// 檢查餐點
+			if (this.orderCart.length === 0) {
+				alert("請先選擇餐點！");
+				return;
+			}
+
+			// 檢查日期
+			if (!this.orderDraftDate) {
+				alert("請選擇訂餐日期！");
+				return;
+			}
+
+			const student = this.selectedOrderStudent;
+
+			const store = this.selectedOrderStore;
+
+			const orderDate = this.orderDraftDate;
+
+			// 計算訂單金額
+			const total = this.orderCartTotal;
+
+			// 確認送出
+			const confirmed = confirm(
+				"確定要送出訂單嗎？\n\n" +
+				"學生：" + student.name + "\n" +
+				"店家：" + store.name + "\n" +
+				"餐點數量：" + this.orderCartQuantity + " 份\n" +
+				"訂單金額：$" + total
+			);
+
+			if (!confirmed) {
+				return;
+			}
+
+			// 將購物車內容轉成訂單紀錄
+			this.orderCart.forEach(item => {
+
+				const order = {
+
+					id: this.createId(),
+
+					date: orderDate,
+
+					studentId: student.id,
+
+					studentName: student.name,
+
+					storeId: store.id,
+
+					storeName: store.name,
+
+					itemId: item.itemId,
+
+					itemName: item.name,
+
+					price: Number(item.price),
+
+					quantity: Number(item.quantity),
+
+					total:
+						Number(item.price) *
+						Number(item.quantity),
+
+					note: item.note || "",
+
+					paid: false,
+
+					createdAt: new Date().toISOString()
+
+				};
+
+				this.orders.push(order);
+
+			});
+
+			// 儲存資料
+			this.saveLocalData();
+
+			// 清空購物車
+			this.orderCart = [];
+
+			// 重設日期為今天
+			this.orderDraftDate = this.today;
+
+			// 顯示完成訊息
+			alert(
+				"訂單建立成功！\n\n" +
+				"學生：" + student.name + "\n" +
+				"訂單金額：$" + total
+			);
+
+		},
+        // 新增訂單
+        showOrderForm() {
+
+            if (this.students.length === 0) {
+                alert("請先新增學生資料。");
+                this.currentTab = "students";
+                return;
+            }
+
+            if (this.stores.length === 0) {
+                alert("目前沒有店家資料。");
+                this.currentTab = "stores";
+                return;
+            }
+
+            const studentList = this.students
+                .map((student, index) =>
+                    (index + 1) + ". " +
+                    student.name +
+                    (student.className
+                        ? "（" + student.className + "）"
+                        : "")
+                )
+                .join("\n");
+
+            const studentIndex = Number(prompt(
+                "請選擇學生，輸入編號：\n\n" +
+                studentList
+            ));
+
+            if (
+                !Number.isInteger(studentIndex) ||
+                studentIndex < 1 ||
+                studentIndex > this.students.length
+            ) {
+                alert("學生編號不正確。");
+                return;
+            }
+
+            const student = this.students[studentIndex - 1];
+
+            const storeList = this.stores
+                .map((store, index) =>
+                    (index + 1) + ". " + store.name
+                )
+                .join("\n");
+
+            const storeIndex = Number(prompt(
+                "請選擇店家，輸入編號：\n\n" +
+                storeList
+            ));
+
+            if (
+                !Number.isInteger(storeIndex) ||
+                storeIndex < 1 ||
+                storeIndex > this.stores.length
+            ) {
+                alert("店家編號不正確。");
+                return;
+            }
+
+            const store = this.stores[storeIndex - 1];
+
+            if (!store.items || store.items.length === 0) {
+                alert("這家店目前沒有餐點。");
+                return;
+            }
+
+            const itemList = store.items
+                .map((item, index) =>
+                    (index + 1) + ". " +
+                    item.name +
+                    "（$" + item.price + "）"
+                )
+                .join("\n");
+
+            const itemIndex = Number(prompt(
+                "請選擇餐點，輸入編號：\n\n" +
+                itemList
+            ));
+
+            if (
+                !Number.isInteger(itemIndex) ||
+                itemIndex < 1 ||
+                itemIndex > store.items.length
+            ) {
+                alert("餐點編號不正確。");
+                return;
+            }
+
+            const item = store.items[itemIndex - 1];
+
+            const quantityText = prompt(
+                "請輸入數量：",
+                "1"
+            );
+
+            if (quantityText === null) return;
+
+            const quantity = Number(quantityText);
+
+            if (
+                !Number.isInteger(quantity) ||
+                quantity < 1
+            ) {
+                alert("數量必須是大於零的整數。");
+                return;
+            }
+
+            const note = prompt(
+                "訂單備註（可留空）：",
+                item.note || ""
+            );
+
+            if (note === null) return;
+
+            const order = {
+                id: this.createId("order"),
+
+                date: this.today,
+
+                studentId: student.id,
+                studentName: student.name,
+
+                storeId: store.id,
+                storeName: store.name,
+
+                itemId: item.id,
+                itemName: item.name,
+
+                price: Number(item.price),
+                quantity: quantity,
+
+                total: Number(item.price) * quantity,
+
+                note: note.trim(),
+
+                paid: false,
+
+                createdAt: new Date().toISOString()
+            };
+
+            this.orders.push(order);
+
+            this.saveLocalData();
+
+            alert(
+                "訂單新增成功！\n\n" +
+                "學生：" + student.name + "\n" +
+                "店家：" + store.name + "\n" +
+                "餐點：" + item.name + "\n" +
+                "數量：" + quantity + "\n" +
+                "金額：$" + order.total
+            );
+        },
+
+        // 編輯訂單
+        editOrder(order) {
+
+            const quantityText = prompt(
+                "修改數量：",
+                String(order.quantity)
+            );
+
+            if (quantityText === null) return;
+
+            const quantity = Number(quantityText);
+
+            if (
+                !Number.isInteger(quantity) ||
+                quantity < 1
+            ) {
+                alert("數量必須是大於零的整數。");
+                return;
+            }
+
+            const note = prompt(
+                "訂單備註：",
+                order.note || ""
+            );
+
+            if (note === null) return;
+
+            const target = this.orders.find(
+                item => item.id === order.id
+            );
+
+            if (!target) return;
+
+            target.quantity = quantity;
+
+            // 保留訂單建立時的單價
+            target.total = Number(target.price) * quantity;
+
+            target.note = note.trim();
+
+            this.saveLocalData();
+        },
+
+        // 刪除訂單
+        deleteOrder(order) {
+
+            if (!confirm(
+                "確定刪除這筆訂單嗎？\n\n" +
+                order.studentName + "\n" +
+                order.itemName + "\n" +
+                "金額：$" + order.total
+            )) {
+                return;
+            }
+
+            this.orders = this.orders.filter(
+                item => item.id !== order.id
+            );
+
+            this.saveLocalData();
+        },
+
+        // 顯示學生結算明細
+        showStudentSettlement(student) {
+
+            const list = this.orders.filter(order => {
+
+                if (order.studentId !== student.id) {
+                    return false;
+                }
+
+                if (
+                    this.settlementStart &&
+                    order.date < this.settlementStart
+                ) {
+                    return false;
+                }
+
+                if (
+                    this.settlementEnd &&
+                    order.date > this.settlementEnd
+                ) {
+                    return false;
+                }
+
+                return true;
+            });
+
+            if (list.length === 0) {
+                alert("這位學生目前沒有訂餐紀錄。");
+                return;
+            }
+
+            const total = list.reduce(
+                (sum, order) =>
+                    sum + Number(order.total || 0),
+                0
+            );
+
+            const paid = list
+                .filter(order => order.paid)
+                .reduce(
+                    (sum, order) =>
+                        sum + Number(order.total || 0),
+                    0
+                );
+
+            const unpaid = total - paid;
+
+            const detail = list.map(order => {
+
+                return (
+                    order.date + "\n" +
+                    order.storeName + "｜" +
+                    order.itemName + "\n" +
+                    order.quantity + " 份 × $" +
+                    order.price + " = $" +
+                    order.total + "\n" +
+                    (order.paid ? "已收款" : "未收款")
+                );
+
+            }).join("\n\n");
+
+            const message =
+                "學生：" + student.name + "\n\n" +
+                detail + "\n\n" +
+                "--------------------\n" +
+                "應收：$" + total + "\n" +
+                "已收：$" + paid + "\n" +
+                "未收：$" + unpaid;
+
+            alert(message);
+        },
+
+        // 切換訂單收款狀態
+        toggleOrderPaid(order) {
+
+            const target = this.orders.find(
+                item => item.id === order.id
+            );
+
+            if (!target) return;
+
+            target.paid = !target.paid;
+
+            this.saveLocalData();
+        },
+
+        // 新增餐點
+        addMenuItem(store) {
+
+            const name = prompt("請輸入餐點名稱：");
+            if (name === null) return;
+
+            if (!name.trim()) {
+                alert("餐點名稱不能空白。");
+                return;
+            }
+
+            const category = prompt("請輸入餐點分類：", "便當");
+            if (category === null) return;
+
+            const priceText = prompt("請輸入餐點價格：", "100");
+            if (priceText === null) return;
+
+            const price = Number(priceText);
+
+            if (!Number.isFinite(price) || price < 0) {
+                alert("價格格式不正確。");
+                return;
+            }
+
+            const note = prompt("餐點備註（可留空）：", "");
+            if (note === null) return;
+
+            store.items.push({
+                id: this.createId("item"),
+                category: category.trim() || "其他",
+                name: name.trim(),
+                price,
+                note: note.trim()
+            });
+
+            this.saveLocalData();
+
+            alert("餐點新增成功！");
+        },
+
+        // 刪除餐點
+        deleteMenuItem(store, item) {
+
+            if (!confirm(
+                "確定刪除餐點「" + item.name + "」嗎？"
+            )) {
+                return;
+            }
+
+            store.items = store.items.filter(
+                value => value.id !== item.id
+            );
+
+            this.saveLocalData();
+        }
+
+    }
+
+}).mount("#app");
+</script>
+
+</body>
+</html>
