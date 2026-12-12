@@ -1626,7 +1626,7 @@ Vue.createApp({
             try {
 
                 const menu = await this.fetchJson(
-                    "./data/menu_data.json"
+                    "menu_data.json"
                 );
 
                 this.stores = Array.isArray(menu)
@@ -1642,7 +1642,7 @@ Vue.createApp({
             try {
 
                 const classes = await this.fetchJson(
-                    "./data/class_data.json"
+                    "class_data.json"
                 );
 
                 this.students = Array.isArray(classes)
@@ -1658,7 +1658,7 @@ Vue.createApp({
             try {
 
                 const orderData = await this.fetchJson(
-                    "./data/orders_data.json"
+                    "orders_data.json"
                 );
 
                 this.orders = Array.isArray(orderData)
@@ -1764,7 +1764,7 @@ Vue.createApp({
             try {
 
                 const menu = await this.fetchJson(
-                    "./data/menu_data.json"
+                    "menu_data.json"
                 );
 
                 const newStores = Array.isArray(menu)
