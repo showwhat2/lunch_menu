@@ -1,0 +1,686 @@
+
+{
+  "version": "1.2.0",
+  "dataType": "lunch-menu",
+  "stores": [
+    {
+      "id": "store_001",
+      "name": "周老爺便當",
+      "phone": ["0982-710-229", "0982-710-227"],
+      "line": "@749rrihm",
+      "rules": {
+        "description": "台式丼飯、焗烤飯及炒麵",
+        "notes": [
+          "炸雞柳、香酥雞排及腰內豬排可加醬，卡拉醬、泰式醬或黃芥末醬，每份加10元",
+          "炒麵可加泡菜15元或荷包蛋15元",
+          "焗烤系列比丼飯或炒麵加35元"
+        ]
+      },
+      "items": [
+        {"id":"s001_001","category":"便當及飯類","name":"炸雞柳飯（一菜）","price":70},
+        {"id":"s001_002","category":"便當及飯類","name":"炸雞柳飯（便當）","price":95},
+        {"id":"s001_003","category":"便當及飯類","name":"糖醋雞柳飯（一菜）","price":80},
+        {"id":"s001_004","category":"便當及飯類","name":"糖醋雞柳飯（便當）","price":100},
+        {"id":"s001_005","category":"便當及飯類","name":"辣子雞丁飯（一菜）","price":80},
+        {"id":"s001_006","category":"便當及飯類","name":"辣子雞丁飯（便當）","price":100},
+        {"id":"s001_007","category":"便當及飯類","name":"塔香雞肉飯（一菜）","price":80},
+        {"id":"s001_008","category":"便當及飯類","name":"塔香雞肉飯（便當）","price":100},
+        {"id":"s001_009","category":"便當及飯類","name":"咖哩雞肉飯（一菜）","price":90},
+        {"id":"s001_010","category":"便當及飯類","name":"咖哩雞肉飯（便當）","price":110},
+        {"id":"s001_011","category":"便當及飯類","name":"香酥雞排飯（一菜）","price":90},
+        {"id":"s001_012","category":"便當及飯類","name":"香酥雞排飯（便當）","price":110},
+        {"id":"s001_013","category":"便當及飯類","name":"嫩煎雞排飯（一菜）","price":90},
+        {"id":"s001_014","category":"便當及飯類","name":"嫩煎雞排飯（便當）","price":110},
+        {"id":"s001_015","category":"便當及飯類","name":"椒麻雞排飯（一菜）","price":90},
+        {"id":"s001_016","category":"便當及飯類","name":"椒麻雞排飯（便當）","price":110},
+        {"id":"s001_017","category":"便當及飯類","name":"滷雞腿飯（一菜）","price":95},
+        {"id":"s001_018","category":"便當及飯類","name":"滷雞腿飯（便當）","price":120},
+        {"id":"s001_019","category":"便當及飯類","name":"炸雞腿飯（一菜）","price":95},
+        {"id":"s001_020","category":"便當及飯類","name":"炸雞腿飯（便當）","price":120},
+        {"id":"s001_021","category":"便當及飯類","name":"爌肉飯（一菜）","price":70},
+        {"id":"s001_022","category":"便當及飯類","name":"爌肉飯（便當）","price":100},
+        {"id":"s001_023","category":"便當及飯類","name":"炸排骨飯（一菜）","price":70},
+        {"id":"s001_024","category":"便當及飯類","name":"炸排骨飯（便當）","price":100},
+        {"id":"s001_025","category":"便當及飯類","name":"滷排骨飯（一菜）","price":70},
+        {"id":"s001_026","category":"便當及飯類","name":"滷排骨飯（便當）","price":100},
+        {"id":"s001_027","category":"便當及飯類","name":"日式炸豬排飯（一菜）","price":85},
+        {"id":"s001_028","category":"便當及飯類","name":"日式炸豬排飯（便當）","price":105},
+        {"id":"s001_029","category":"便當及飯類","name":"泡菜豬肉飯（一菜）","price":80},
+        {"id":"s001_030","category":"便當及飯類","name":"泡菜豬肉飯（便當）","price":100},
+        {"id":"s001_031","category":"便當及飯類","name":"腰內豬排飯（一菜）","price":110},
+        {"id":"s001_032","category":"便當及飯類","name":"腰內豬排飯（便當）","price":140},
+        {"id":"s001_033","category":"便當及飯類","name":"椒鹽魚排飯（一菜）","price":65},
+        {"id":"s001_034","category":"便當及飯類","name":"椒鹽魚排飯（便當）","price":95},
+        {"id":"s001_035","category":"便當及飯類","name":"糖醋魚排飯（一菜）","price":75},
+        {"id":"s001_036","category":"便當及飯類","name":"糖醋魚排飯（便當）","price":105},
+        {"id":"s001_037","category":"便當及飯類","name":"青菜便當","price":75},
+        {"id":"s001_038","category":"飯類","name":"滷肉飯（小）","price":40},
+        {"id":"s001_039","category":"飯類","name":"滷肉飯（大）","price":50},
+        {"id":"s001_040","category":"飯類","name":"鹽酥雞滷肉飯（大）","price":90},
+
+        {"id":"s001_041","category":"炒麵","name":"蔬菜炒麵","price":55},
+        {"id":"s001_042","category":"炒麵","name":"豬肉炒麵","price":80},
+        {"id":"s001_043","category":"炒麵","name":"炸雞柳炒麵","price":90},
+        {"id":"s001_044","category":"炒麵","name":"雞肉炒麵","price":90},
+        {"id":"s001_045","category":"炒麵","name":"炸排骨炒麵","price":90},
+        {"id":"s001_046","category":"炒麵","name":"牛肉炒麵","price":100},
+        {"id":"s001_047","category":"炒麵","name":"雞排炒麵","price":100},
+
+        {"id":"s001_048","category":"湯品","name":"貢丸湯","price":35},
+        {"id":"s001_049","category":"湯品","name":"蛋花湯","price":35},
+        {"id":"s001_050","category":"湯品","name":"油豆腐湯","price":35},
+        {"id":"s001_051","category":"湯品","name":"味噌湯","price":35},
+
+        {"id":"s001_052","category":"單點","name":"白飯","price":15},
+        {"id":"s001_053","category":"單點","name":"油豆腐（2塊）","price":15},
+        {"id":"s001_054","category":"單點","name":"青菜","price":40},
+        {"id":"s001_055","category":"單點","name":"薯條","price":40},
+        {"id":"s001_056","category":"單點","name":"炸排骨","price":60},
+        {"id":"s001_057","category":"單點","name":"炸雞柳","price":65},
+        {"id":"s001_058","category":"單點","name":"炸雞排","price":80},
+
+        {"id":"s001_059","category":"鍋燒","name":"豚肉鍋燒","price":100},
+        {"id":"s001_060","category":"鍋燒","name":"牛五花鍋燒","price":110},
+        {"id":"s001_061","category":"鍋燒","name":"泡菜豬肉鍋燒","price":110},
+        {"id":"s001_062","category":"鍋燒","name":"泡菜牛肉鍋燒","price":120},
+
+        {"id":"s001_063","category":"雙主食","name":"豬肉＋唐揚雞","price":140},
+        {"id":"s001_064","category":"雙主食","name":"牛肉＋唐揚雞","price":160},
+
+        {"id":"s001_065","category":"特色丼飯","name":"卡拉醬雞排丼","price":120},
+        {"id":"s001_066","category":"特色丼飯","name":"卡拉醬豬排丼","price":150},
+        {"id":"s001_067","category":"特色丼飯","name":"泰式醬雞排丼","price":120},
+        {"id":"s001_068","category":"特色丼飯","name":"泰式醬豬排丼","price":150},
+        {"id":"s001_069","category":"特色丼飯","name":"黃芥末雞排丼","price":120},
+        {"id":"s001_070","category":"特色丼飯","name":"黃芥末豬排丼","price":150},
+        {"id":"s001_071","category":"特色丼飯","name":"霸王烤雞腿丼","price":130},
+        {"id":"s001_072","category":"特色丼飯","name":"皮蛋牛肉丼","price":125},
+        {"id":"s001_073","category":"特色丼飯","name":"起司焗雞排丼","price":160},
+        {"id":"s001_074","category":"特色丼飯","name":"起司焗豬排丼","price":190},
+
+        {"id":"s001_075","category":"單點","name":"炸豬排","price":100},
+        {"id":"s001_076","category":"單點","name":"黃金唐揚雞","price":100},
+        {"id":"s001_077","category":"單點","name":"起司焗雞排","price":100},
+        {"id":"s001_078","category":"單點","name":"焗烤薯條","price":90},
+        {"id":"s001_079","category":"單點","name":"麥克雞塊（6個）","price":50},
+
+        {"id":"s001_080","category":"系列餐點","name":"洋蔥醬燒－蔬菜","price":70,"variants":["丼飯","炒麵","焗烤"],"bakedExtra":35},
+        {"id":"s001_081","category":"系列餐點","name":"洋蔥醬燒－豬肉","price":90,"variants":["丼飯","炒麵","焗烤"],"bakedExtra":35},
+        {"id":"s001_082","category":"系列餐點","name":"洋蔥醬燒－牛肉","price":110,"variants":["丼飯","炒麵","焗烤"],"bakedExtra":35},
+        {"id":"s001_083","category":"系列餐點","name":"洋蔥醬燒－雞肉","price":100,"variants":["丼飯","炒麵","焗烤"],"bakedExtra":35},
+        {"id":"s001_084","category":"系列餐點","name":"洋蔥醬燒－雞排","price":110,"variants":["丼飯","炒麵","焗烤"],"bakedExtra":35},
+        {"id":"s001_085","category":"系列餐點","name":"洋蔥醬燒－豬排","price":140,"variants":["丼飯","炒麵","焗烤"],"bakedExtra":35},
+        {"id":"s001_086","category":"系列餐點","name":"洋蔥醬燒－唐揚雞","price":130,"variants":["丼飯","炒麵","焗烤"],"bakedExtra":35},
+
+        {"id":"s001_087","category":"系列餐點","name":"咕溜滑蛋－蔬菜","price":80,"variants":["丼飯","炒麵","焗烤"],"bakedExtra":35},
+        {"id":"s001_088","category":"系列餐點","name":"咕溜滑蛋－豬肉","price":100,"variants":["丼飯","炒麵","焗烤"],"bakedExtra":35},
+        {"id":"s001_089","category":"系列餐點","name":"咕溜滑蛋－牛肉","price":120,"variants":["丼飯","炒麵","焗烤"],"bakedExtra":35},
+        {"id":"s001_090","category":"系列餐點","name":"咕溜滑蛋－雞肉","price":110,"variants":["丼飯","炒麵","焗烤"],"bakedExtra":35},
+        {"id":"s001_091","category":"系列餐點","name":"咕溜滑蛋－雞排","price":120,"variants":["丼飯","炒麵","焗烤"],"bakedExtra":35},
+        {"id":"s001_092","category":"系列餐點","name":"咕溜滑蛋－豬排","price":150,"variants":["丼飯","炒麵","焗烤"],"bakedExtra":35},
+        {"id":"s001_093","category":"系列餐點","name":"咕溜滑蛋－唐揚雞","price":140,"variants":["丼飯","炒麵","焗烤"],"bakedExtra":35},
+
+        {"id":"s001_094","category":"系列餐點","name":"韓式泡菜－蔬菜","price":80,"variants":["丼飯","炒麵","焗烤"],"bakedExtra":35},
+        {"id":"s001_095","category":"系列餐點","name":"韓式泡菜－豬肉","price":100,"variants":["丼飯","炒麵","焗烤"],"bakedExtra":35},
+        {"id":"s001_096","category":"系列餐點","name":"韓式泡菜－牛肉","price":120,"variants":["丼飯","炒麵","焗烤"],"bakedExtra":35},
+        {"id":"s001_097","category":"系列餐點","name":"韓式泡菜－雞肉","price":110,"variants":["丼飯","炒麵","焗烤"],"bakedExtra":35},
+        {"id":"s001_098","category":"系列餐點","name":"韓式泡菜－雞排","price":120,"variants":["丼飯","炒麵","焗烤"],"bakedExtra":35},
+        {"id":"s001_099","category":"系列餐點","name":"韓式泡菜－豬排","price":150,"variants":["丼飯","炒麵","焗烤"],"bakedExtra":35},
+        {"id":"s001_100","category":"系列餐點","name":"韓式泡菜－唐揚雞","price":140,"variants":["丼飯","炒麵","焗烤"],"bakedExtra":35},
+
+        {"id":"s001_101","category":"系列餐點","name":"南洋咖哩－蔬菜","price":80,"variants":["丼飯","炒麵","焗烤"],"bakedExtra":35},
+        {"id":"s001_102","category":"系列餐點","name":"南洋咖哩－豬肉","price":100,"variants":["丼飯","炒麵","焗烤"],"bakedExtra":35},
+        {"id":"s001_103","category":"系列餐點","name":"南洋咖哩－牛肉","price":120,"variants":["丼飯","炒麵","焗烤"],"bakedExtra":35},
+        {"id":"s001_104","category":"系列餐點","name":"南洋咖哩－雞肉","price":110,"variants":["丼飯","炒麵","焗烤"],"bakedExtra":35},
+        {"id":"s001_105","category":"系列餐點","name":"南洋咖哩－雞排","price":120,"variants":["丼飯","炒麵","焗烤"],"bakedExtra":35},
+        {"id":"s001_106","category":"系列餐點","name":"南洋咖哩－豬排","price":150,"variants":["丼飯","炒麵","焗烤"],"bakedExtra":35},
+        {"id":"s001_107","category":"系列餐點","name":"南洋咖哩－唐揚雞","price":140,"variants":["丼飯","炒麵","焗烤"],"bakedExtra":35}
+      ],
+      "options": {
+        "sauce": [
+          {"name":"卡拉醬","price":10},
+          {"name":"泰式醬","price":10},
+          {"name":"黃芥末醬","price":10}
+        ],
+        "noodleAddons": [
+          {"name":"泡菜","price":15},
+          {"name":"荷包蛋","price":15}
+        ]
+      }
+    },
+
+    {
+      "id": "store_002",
+      "name": "六禾便當",
+      "phone": ["049-2367667"],
+      "line": "@565ptbyt",
+      "rules": {},
+      "items": [
+        {"id":"s002_001","category":"便當","name":"酥炸大雞腿飯","price":120},
+        {"id":"s002_002","category":"便當","name":"花瓜蒸肉丸飯","price":100},
+        {"id":"s002_003","category":"便當","name":"筍干燒爌肉飯","price":100},
+        {"id":"s002_004","category":"便當","name":"香嫩炸排骨飯","price":100},
+        {"id":"s002_005","category":"便當","name":"私房燉牛肉飯","price":120},
+        {"id":"s002_006","category":"便當","name":"醬香滷雞腿飯","price":100},
+        {"id":"s002_007","category":"便當","name":"椒蒜肉質魚飯","price":100},
+        {"id":"s002_008","category":"便當","name":"家傳滷排骨飯","price":100}
+      ]
+    },
+
+    {
+      "id": "store_003",
+      "name": "雯",
+      "phone": ["049-2357217", "0931-678-905"],
+      "rules": {},
+      "items": [
+        {"id":"s003_001","category":"飯類","name":"控肉飯","price":70},
+        {"id":"s003_002","category":"飯類","name":"骨仔肉飯","price":70},
+        {"id":"s003_003","category":"飯類","name":"燜鴨飯","price":70},
+        {"id":"s003_004","category":"飯類","name":"滷排骨飯","price":70},
+        {"id":"s003_005","category":"飯類","name":"三杯雞飯","price":70},
+
+        {"id":"s003_006","category":"便當","name":"控肉便當","price":110},
+        {"id":"s003_007","category":"便當","name":"骨仔肉便當","price":110},
+        {"id":"s003_008","category":"便當","name":"燜鴨便當","price":110},
+        {"id":"s003_009","category":"便當","name":"滷排骨便當","price":110},
+        {"id":"s003_010","category":"便當","name":"三杯雞便當","price":110},
+
+        {"id":"s003_011","category":"小菜","name":"筍干","price":20},
+        {"id":"s003_012","category":"小菜","name":"白菜滷","price":20},
+        {"id":"s003_013","category":"小菜","name":"荷包蛋","price":15},
+        {"id":"s003_014","category":"小菜","name":"白飯","price":10},
+        {"id":"s003_015","category":"湯品","name":"今日湯品","price":20}
+      ]
+    },
+    {
+      "id": "store_004",
+      "name": "一品源當歸鴨",
+      "phone": ["049-23557009"],
+      "rules": [
+        "滿500元外送",
+        "鴨腿類餐點請先詢問是否供應"
+      ],
+      "items": [
+        {"id":"s004_001","category":"便當","name":"松阪豬肉便當","price":115},
+        {"id":"s004_002","category":"便當","name":"鴨腿便當","price":115,"note":"請先詢問"},
+        {"id":"s004_003","category":"便當","name":"鴨肉便當","price":95},
+        {"id":"s004_004","category":"便當","name":"魯肉便當","price":95},
+        {"id":"s004_005","category":"便當","name":"雙拼便當（鴨+魯）","price":105},
+
+        {"id":"s004_006","category":"飯類","name":"松阪豬肉飯","price":95},
+        {"id":"s004_007","category":"飯類","name":"鴨腿飯","price":95,"note":"請先詢問"},
+        {"id":"s004_008","category":"飯類","name":"鴨肉飯（大）","price":70},
+        {"id":"s004_009","category":"飯類","name":"鴨肉飯（小）","price":45},
+        {"id":"s004_010","category":"飯類","name":"鴨油拌飯","price":25},
+        {"id":"s004_011","category":"飯類","name":"魯肉飯（大）","price":65},
+        {"id":"s004_012","category":"飯類","name":"魯肉飯（小）","price":45},
+
+        {"id":"s004_013","category":"麵類","name":"鴨肉絲乾麵","price":70},
+        {"id":"s004_014","category":"麵類","name":"鴨肉絲乾麵線","price":70},
+        {"id":"s004_015","category":"麵類","name":"乾麵","price":45},
+        {"id":"s004_016","category":"麵類","name":"乾麵線","price":45},
+
+        {"id":"s004_017","category":"雞肉類","name":"雞肉便當","price":95},
+        {"id":"s004_018","category":"雞肉類","name":"雞肉飯（大）","price":70},
+        {"id":"s004_019","category":"雞肉類","name":"雞肉飯（小）","price":45},
+        {"id":"s004_020","category":"雞肉類","name":"舒肥雞腿便當","price":110},
+        {"id":"s004_021","category":"雞肉類","name":"舒肥雞腿飯","price":90},
+
+        {"id":"s004_022","category":"小菜","name":"鴨肉半隻","price":320},
+        {"id":"s004_023","category":"小菜","name":"鴨肉1/4盤（含腿）","price":170},
+        {"id":"s004_024","category":"小菜","name":"鴨肉一盤","price":110},
+        {"id":"s004_025","category":"小菜","name":"松阪豬肉盤","price":110},
+        {"id":"s004_026","category":"小菜","name":"乾脆腸","price":60},
+        {"id":"s004_027","category":"小菜","name":"乾下水","price":60},
+        {"id":"s004_028","category":"小菜","name":"乾米血","price":40},
+        {"id":"s004_029","category":"小菜","name":"豆皮（份）","price":50},
+        {"id":"s004_030","category":"小菜","name":"鴨屁股（個）","price":10},
+        {"id":"s004_031","category":"小菜","name":"豆干（份）","price":40},
+        {"id":"s004_032","category":"小菜","name":"滷蛋（個）","price":15},
+        {"id":"s004_033","category":"小菜","name":"筍干（份）","price":40},
+        {"id":"s004_034","category":"小菜","name":"燙大陸妹","price":40},
+        {"id":"s004_035","category":"小菜","name":"燙地瓜葉","price":40},
+        {"id":"s004_036","category":"小菜","name":"燙高麗菜","price":40},
+        {"id":"s004_037","category":"小菜","name":"燙豆芽菜","price":40},
+        {"id":"s004_038","category":"小菜","name":"海帶","price":40},
+
+        {"id":"s004_039","category":"麵類","name":"豬腳麵線","price":100},
+        {"id":"s004_040","category":"麵類","name":"豬腳油麵","price":100},
+        {"id":"s004_041","category":"麵類","name":"豬腳冬粉","price":100},
+        {"id":"s004_042","category":"麵類","name":"松阪豬肉麵線","price":85},
+        {"id":"s004_043","category":"麵類","name":"松阪豬肉油麵","price":85},
+        {"id":"s004_044","category":"麵類","name":"松阪豬肉冬粉","price":85},
+        {"id":"s004_045","category":"麵類","name":"鴨腿麵線","price":85,"note":"請先詢問"},
+        {"id":"s004_046","category":"麵類","name":"鴨腿油麵","price":85,"note":"請先詢問"},
+        {"id":"s004_047","category":"麵類","name":"鴨腿冬粉","price":85,"note":"請先詢問"},
+        {"id":"s004_048","category":"麵類","name":"鴨肉麵線","price":75},
+        {"id":"s004_049","category":"麵類","name":"鴨肉油麵","price":75},
+        {"id":"s004_050","category":"麵類","name":"鴨肉冬粉","price":75},
+        {"id":"s004_051","category":"麵類","name":"下水麵線","price":75},
+        {"id":"s004_052","category":"麵類","name":"下水油麵","price":75},
+        {"id":"s004_053","category":"麵類","name":"下水冬粉","price":75},
+        {"id":"s004_054","category":"麵類","name":"脆腸麵線","price":75},
+        {"id":"s004_055","category":"麵類","name":"脆腸油麵","price":75},
+        {"id":"s004_056","category":"麵類","name":"脆腸冬粉","price":75},
+        {"id":"s004_057","category":"麵類","name":"米血麵線","price":65},
+        {"id":"s004_058","category":"麵類","name":"米血油麵","price":65},
+        {"id":"s004_059","category":"麵類","name":"米血冬粉","price":65},
+        {"id":"s004_060","category":"麵類","name":"豆皮麵線","price":65},
+        {"id":"s004_061","category":"麵類","name":"豆皮油麵","price":65},
+        {"id":"s004_062","category":"麵類","name":"豆皮冬粉","price":65},
+        {"id":"s004_063","category":"麵類","name":"當歸湯麵線","price":50},
+        {"id":"s004_064","category":"麵類","name":"當歸湯油麵","price":50},
+        {"id":"s004_065","category":"麵類","name":"當歸湯冬粉","price":50},
+
+        {"id":"s004_066","category":"當歸湯","name":"豬腳湯","price":90},
+        {"id":"s004_067","category":"當歸湯","name":"松阪豬肉湯","price":70},
+        {"id":"s004_068","category":"當歸湯","name":"鴨腿湯","price":70,"note":"請先詢問"},
+        {"id":"s004_069","category":"當歸湯","name":"鴨肉湯","price":60},
+        {"id":"s004_070","category":"當歸湯","name":"下水湯","price":60},
+        {"id":"s004_071","category":"當歸湯","name":"脆腸湯","price":60},
+        {"id":"s004_072","category":"當歸湯","name":"豆皮湯","price":45},
+        {"id":"s004_073","category":"當歸湯","name":"米血湯","price":40},
+        {"id":"s004_074","category":"當歸湯","name":"高麗菜湯","price":40},
+        {"id":"s004_075","category":"當歸湯","name":"鴨肉丸子湯","price":40}
+      ]
+    },
+    {
+      "id": "store_005",
+      "name": "超吉大盛",
+      "phone": ["049-2380580","049-2380590"],
+      "rules": [
+        "滿600元免費外送"
+      ],
+      "items": [
+        {"id":"s005_001","category":"丼飯","name":"超吉燒肉丼飯","price":99},
+        {"id":"s005_002","category":"丼飯","name":"泡菜燒肉丼飯","price":105},
+        {"id":"s005_003","category":"丼飯","name":"打拋豬肉丼飯","price":110},
+        {"id":"s005_004","category":"丼飯","name":"照焼雞腿丼飯","price":115},
+        {"id":"s005_005","category":"丼飯","name":"黃金豬排丼飯","price":115},
+        {"id":"s005_006","category":"丼飯","name":"和風牛肉丼飯","price":120},
+        {"id":"s005_007","category":"丼飯","name":"厚燒排骨丼飯","price":125},
+        {"id":"s005_008","category":"丼飯","name":"蜜汁雞排丼飯","price":135},
+
+        {"id":"s005_009","category":"湯品","name":"日式味噌湯","price":30},
+        {"id":"s005_010","category":"湯品","name":"鮮採竹筍湯","price":30},
+        {"id":"s005_011","category":"湯品","name":"大根貢丸湯","price":30},
+
+        {"id":"s005_012","category":"單點","name":"現烤香腸","price":15},
+        {"id":"s005_013","category":"單點","name":"韓國泡菜","price":35},
+        {"id":"s005_014","category":"單點","name":"現煎荷包蛋","price":15},
+
+        {"id":"s005_015","category":"飲料","name":"花露冷翠茶","price":45},
+        {"id":"s005_016","category":"飲料","name":"桂圓冬瓜茶","price":45},
+        {"id":"s005_017","category":"飲料","name":"山採女兒紅","price":45},
+
+        {"id":"s005_018","category":"優惠組合","name":"A組：現烤香腸＋精選湯品","price":35,"note":"湯品三選一，原價45元"},
+        {"id":"s005_019","category":"優惠組合","name":"B組：現烤香腸＋手作好茶","price":35,"note":"茶飲三選一，原價60元"}
+      ]
+    },
+
+    {
+      "id": "store_006",
+      "name": "有米好食",
+      "phone": ["049-2562261"],
+      "line": "@437iiehr",
+      "rules": [
+        "免費附贈辣小魚乾",
+        "飯量可選：加飯、正常飯、半飯（補青菜）",
+        "會議餐盒可客製，提供100、110、120元價位",
+        "可代訂素食便當100元",
+        "團膳便當90元，週結",
+        "團體訂餐至少5個便當，請提前預訂",
+        "可提供免發票收據"
+      ],
+      "items": [
+        {"id":"s006_001","category":"便當","name":"酥脆招牌炸里肌便當","price":100},
+        {"id":"s006_002","category":"便當","name":"肥瘦剛好滷控肉便當","price":100},
+        {"id":"s006_003","category":"便當","name":"香嫩滷雞腿便當","price":100},
+        {"id":"s006_004","category":"便當","name":"香酥台式鹹酥雞便當","price":110},
+        {"id":"s006_005","category":"便當","name":"復古醬油雞腿肉便當","price":110},
+        {"id":"s006_006","category":"便當","name":"香煎薄鹽鯖魚便當","price":135},
+        {"id":"s006_007","category":"便當","name":"豆豉虱目魚肚便當","price":135},
+        {"id":"s006_008","category":"便當","name":"家常肉燥便當","price":80},
+        {"id":"s006_009","category":"便當","name":"沒有主菜的菜飯便當","price":70,"note":"不是素食便當"},
+
+        {"id":"s006_010","category":"單點","name":"酥脆招牌炸里肌","price":55},
+        {"id":"s006_011","category":"單點","name":"肥瘦剛好滷控肉","price":55},
+        {"id":"s006_012","category":"單點","name":"香嫩滷雞腿","price":55},
+        {"id":"s006_013","category":"單點","name":"香酥台式鹹酥雞","price":60},
+        {"id":"s006_014","category":"單點","name":"復古醬油雞腿肉","price":60},
+        {"id":"s006_015","category":"單點","name":"香煎薄鹽鯖魚","price":90},
+        {"id":"s006_016","category":"單點","name":"豆豉虱目魚肚","price":90},
+
+        {"id":"s006_017","category":"飲料","name":"高山金萱綠茶550cc","price":45,"note":"無糖、去冰、不苦澀"},
+        {"id":"s006_018","category":"飲料","name":"冰釀紅玉紅茶550cc","price":45,"note":"無糖、去冰、不苦澀"},
+
+        {"id":"s006_019","category":"團體訂餐","name":"客製會議餐盒（100元）","price":100,"note":"內容客製，請先洽詢"},
+        {"id":"s006_020","category":"團體訂餐","name":"客製會議餐盒（110元）","price":110,"note":"內容客製，請先洽詢"},
+        {"id":"s006_021","category":"團體訂餐","name":"客製會議餐盒（120元）","price":120,"note":"內容客製，請先洽詢"},
+        {"id":"s006_022","category":"團體訂餐","name":"代訂素食便當","price":100},
+        {"id":"s006_023","category":"團體訂餐","name":"團膳便當","price":90,"note":"週結，請先洽詢"}
+      ],
+      "options": [
+        {"id":"s006_opt_001","name":"飯量","values":["加飯","正常飯","半飯（補青菜）"]},
+        {"id":"s006_opt_002","name":"免費附贈","values":["辣小魚乾"]}
+      ]
+    },
+    {
+      "id": "store_007",
+      "name": "甲一飯包（虎山店）",
+      "phone": ["049-2316383","049-2367178"],
+      "items": [
+        {"id":"s007_001","category":"飯包","name":"菜飯（大）","price":80},
+        {"id":"s007_002","category":"飯包","name":"菜飯（小）","price":60},
+        {"id":"s007_003","category":"飯包","name":"鯖魚飯","price":90},
+        {"id":"s007_004","category":"飯包","name":"蝦排飯","price":65},
+        {"id":"s007_005","category":"飯包","name":"黃金魚排飯","price":90},
+        {"id":"s007_006","category":"飯包","name":"無骨雞排飯","price":70},
+        {"id":"s007_007","category":"飯包","name":"香辣腿排飯","price":95},
+        {"id":"s007_008","category":"飯包","name":"檸檬棒腿飯","price":80},
+        {"id":"s007_009","category":"飯包","name":"爌肉飯","price":95},
+        {"id":"s007_010","category":"飯包","name":"叉燒飯","price":80},
+        {"id":"s007_011","category":"飯包","name":"香雞排飯","price":120},
+        {"id":"s007_012","category":"飯包","name":"招牌飯","price":90},
+        {"id":"s007_013","category":"飯包","name":"炸雞腿飯","price":130},
+        {"id":"s007_014","category":"飯包","name":"法式豬排飯","price":90},
+        {"id":"s007_015","category":"飯包","name":"古早味排骨飯","price":90},
+        {"id":"s007_016","category":"飯包","name":"滷雞腿飯","price":130},
+        {"id":"s007_017","category":"飯包","name":"和風烤雞飯","price":130},
+        {"id":"s007_018","category":"飯包","name":"滷排骨飯","price":90}
+      ]
+    },
+    {
+      "id": "store_008",
+      "name": "八廚",
+      "phone": ["049-229-5656","049-229-5858"],
+      "rules": [
+        "1公里內滿600元免費外送"
+      ],
+      "items": [
+        {"id":"s008_001","category":"弁当","name":"招牌燒肉弁当","price":99},
+        {"id":"s008_002","category":"弁当","name":"泡菜燒肉弁当","price":105},
+        {"id":"s008_003","category":"弁当","name":"打拋豬肉弁当（辣）","price":110},
+        {"id":"s008_004","category":"弁当","name":"照燒雞腿弁当","price":115},
+        {"id":"s008_005","category":"弁当","name":"黃金豬排弁当","price":115},
+        {"id":"s008_006","category":"弁当","name":"和風牛肉弁当","price":120},
+        {"id":"s008_007","category":"弁当","name":"厚燒排骨弁当","price":125},
+        {"id":"s008_008","category":"弁当","name":"蜜汁雞排弁当","price":135},
+
+        {"id":"s008_009","category":"湯品","name":"日式味噌湯","price":30},
+        {"id":"s008_010","category":"湯品","name":"大骨竹筍湯","price":30},
+        {"id":"s008_011","category":"湯品","name":"大根貢丸湯","price":30},
+
+        {"id":"s008_012","category":"單點","name":"現烤香腸","price":15},
+        {"id":"s008_013","category":"單點","name":"雙色小菜","price":35},
+        {"id":"s008_014","category":"單點","name":"現煎荷包蛋","price":15},
+
+        {"id":"s008_015","category":"飲料","name":"黃金油切綠（瓶）","price":45},
+        {"id":"s008_016","category":"飲料","name":"冰釀梅果茶（瓶）","price":45},
+        {"id":"s008_017","category":"飲料","name":"桂圓冬瓜茶（瓶）","price":45},
+
+        {"id":"s008_018","category":"優惠組合","name":"A組：現烤香腸＋精選湯品","price":35,"note":"湯品三選一，原價45元"},
+        {"id":"s008_019","category":"優惠組合","name":"B組：現烤香腸＋手作好茶","price":50,"note":"茶飲三選一，原價60元"}
+      ]
+    },
+
+    {
+      "id": "store_009",
+      "name": "丹家灶咖",
+      "phone": ["0907-004-929"],
+      "line": "@366edztm",
+      "items": [
+        {"id":"s009_001","category":"特色餐盒","name":"丹家海南雞飯","price":130},
+        {"id":"s009_002","category":"特色餐盒","name":"台式打拋豬飯","price":110},
+        {"id":"s009_003","category":"特色餐盒","name":"海拋飯","price":140},
+        {"id":"s009_004","category":"傳統經典餐盒","name":"爌肉飯","price":100},
+        {"id":"s009_005","category":"傳統經典餐盒","name":"炸排骨","price":100},
+        {"id":"s009_006","category":"傳統經典餐盒","name":"滷肉飯","price":80},
+        {"id":"s009_007","category":"傳統經典餐盒","name":"當週特餐","price":0,"note":"時價，點餐時請輸入實際價格"}
+      ]
+    },
+    {
+      "id": "store_010",
+      "name": "吉食港式燒臘",
+      "phone": ["049-2301066"],
+      "rules": [
+        "雙拼可從烤鴨、油雞、叉燒、燒肉、香腸五種肉類中任選兩種"
+      ],
+      "items": [
+        {"id":"s010_001","category":"便當飯類","name":"招牌飯（烤鴨、油雞、叉燒、燒肉）","price":125},
+        {"id":"s010_002","category":"便當飯類","name":"雙拼飯","price":110,"note":"任選兩種：烤鴨、油雞、叉燒、燒肉、香腸"},
+        {"id":"s010_003","category":"便當飯類","name":"三寶飯（烤鴨、油雞、叉燒）","price":110},
+        {"id":"s010_004","category":"便當飯類","name":"脆皮烤鴨飯","price":105},
+        {"id":"s010_005","category":"便當飯類","name":"脆皮燒肉飯","price":110},
+        {"id":"s010_006","category":"便當飯類","name":"蜜汁叉燒飯","price":105},
+        {"id":"s010_007","category":"便當飯類","name":"蜜汁雞腿飯","price":125},
+        {"id":"s010_008","category":"便當飯類","name":"油雞飯","price":95},
+        {"id":"s010_009","category":"便當飯類","name":"油雞腿飯","price":125},
+        {"id":"s010_010","category":"便當飯類","name":"炸排骨飯","price":95},
+        {"id":"s010_011","category":"便當飯類","name":"炸滷排骨飯","price":95},
+        {"id":"s010_012","category":"便當飯類","name":"炸雞腿飯","price":125},
+        {"id":"s010_013","category":"便當飯類","name":"炸雞排飯","price":95},
+        {"id":"s010_014","category":"便當飯類","name":"限量鴨腿飯","price":125},
+        {"id":"s010_015","category":"便當飯類","name":"香腸飯","price":85},
+        {"id":"s010_016","category":"便當飯類","name":"豪華便當","price":160},
+
+        {"id":"s010_017","category":"港式烤鴨","name":"烤鴨（1/4隻）","price":200},
+        {"id":"s010_018","category":"港式烤鴨","name":"烤鴨（半隻）","price":350},
+        {"id":"s010_019","category":"港式烤鴨","name":"烤鴨（一隻）","price":700},
+        {"id":"s010_020","category":"港式烤鴨","name":"燒臘拼盤（中）","price":200},
+        {"id":"s010_021","category":"港式烤鴨","name":"燒臘拼盤（大）","price":300},
+
+        {"id":"s010_022","category":"單點","name":"荷包蛋","price":15},
+        {"id":"s010_023","category":"單點","name":"鴨頭","price":25}
+      ],
+      "options": [
+        {
+          "id":"s010_opt_001",
+          "name":"雙拼肉類（任選兩種）",
+          "values":["烤鴨","油雞","叉燒","燒肉","香腸"],
+          "selectionCount":2
+        }
+      ]
+    },
+    {
+      "id": "store_011",
+      "name": "林家：古早味便當",
+      "phone": ["049-2311991"],
+      "rules": [
+        "外送至少10個便當"
+      ],
+      "items": [
+        {"id":"s011_001","category":"便當","name":"菜飯便當","price":70},
+        {"id":"s011_002","category":"便當","name":"肉燥便當","price":80},
+        {"id":"s011_003","category":"便當","name":"滷排骨飯","price":100},
+        {"id":"s011_004","category":"便當","name":"炸排骨飯","price":100},
+        {"id":"s011_005","category":"便當","name":"烤雞腿飯","price":100},
+        {"id":"s011_006","category":"便當","name":"滷雞腿飯","price":100},
+        {"id":"s011_007","category":"便當","name":"腳庫飯","price":100},
+        {"id":"s011_008","category":"便當","name":"爌肉飯","price":100},
+        {"id":"s011_009","category":"便當","name":"鱈魚飯","price":100},
+        {"id":"s011_010","category":"便當","name":"三杯雞飯","price":100},
+        {"id":"s011_011","category":"便當","name":"豬腳飯","price":100},
+        {"id":"s011_012","category":"便當","name":"炸雞腿飯","price":120}
+      ]
+    },
+
+    {
+      "id": "store_012",
+      "name": "草屯雙冬魯肉翔",
+      "phone": ["049-2305831"],
+      "rules": [
+        "每週一公休",
+        "便當附湯",
+        "便當加購雞湯可折抵20元"
+      ],
+      "items": [
+        {"id":"s012_001","category":"主食","name":"豬腳飯","price":85},
+        {"id":"s012_002","category":"主食","name":"粵式蔥油雞飯","price":75},
+        {"id":"s012_003","category":"主食","name":"爌肉飯","price":65},
+        {"id":"s012_004","category":"主食","name":"魯肉飯（大）","price":45},
+        {"id":"s012_005","category":"主食","name":"魯肉飯（小）","price":35},
+        {"id":"s012_006","category":"主食","name":"白飯（大）","price":20},
+        {"id":"s012_007","category":"主食","name":"白飯（小）","price":10},
+        {"id":"s012_008","category":"主食","name":"炒麵（大）","price":45},
+        {"id":"s012_009","category":"主食","name":"炒麵（小）","price":35},
+
+        {"id":"s012_010","category":"便當","name":"豬腳便當","price":115,"note":"附湯"},
+        {"id":"s012_011","category":"便當","name":"粵式蔥油雞便當","price":100,"note":"附湯"},
+        {"id":"s012_012","category":"便當","name":"爌肉便當","price":95,"note":"附湯"},
+        {"id":"s012_013","category":"便當","name":"魯肉便當","price":75,"note":"附湯"},
+
+        {"id":"s012_014","category":"小菜","name":"秘製涼雲耳","price":35},
+        {"id":"s012_015","category":"小菜","name":"白菜滷","price":30},
+        {"id":"s012_016","category":"小菜","name":"梅汁醃黃瓜","price":30},
+        {"id":"s012_017","category":"小菜","name":"青菜","price":30},
+        {"id":"s012_018","category":"小菜","name":"滷豆腐（1塊）","price":15},
+        {"id":"s012_019","category":"小菜","name":"滷豆腐（2塊）","price":30},
+        {"id":"s012_020","category":"小菜","name":"筍干","price":25},
+        {"id":"s012_021","category":"小菜","name":"油豆腐","price":20},
+        {"id":"s012_022","category":"小菜","name":"魯貢丸","price":15},
+        {"id":"s012_023","category":"小菜","name":"魯蛋","price":15},
+        {"id":"s012_024","category":"小菜","name":"荷包蛋","price":15},
+
+        {"id":"s012_025","category":"單點","name":"蔥油雞腿","price":50},
+        {"id":"s012_026","category":"單點","name":"爌肉","price":55},
+        {"id":"s012_027","category":"單點","name":"豬腳","price":65},
+        {"id":"s012_028","category":"單點","name":"魯肉（1斤）","price":170},
+
+        {"id":"s012_029","category":"湯品","name":"精力蒜頭雞湯","price":70},
+        {"id":"s012_030","category":"湯品","name":"黃金蟲草雞湯","price":70},
+        {"id":"s012_031","category":"湯品","name":"津白雞湯","price":70},
+        {"id":"s012_032","category":"湯品","name":"巴西蘑菇燉雞","price":70},
+        {"id":"s012_033","category":"湯品","name":"今日例湯","price":20}
+      ]
+    },
+    {
+      "id": "store_013",
+      "name": "日出魯肉飯",
+      "phone": ["049-2355775"],
+      "rules": [
+        "每週二公休"
+      ],
+      "items": [
+        {"id":"s013_001","category":"主食","name":"滷肉飯（大）","price":45},
+        {"id":"s013_002","category":"主食","name":"滷肉飯（小）","price":35},
+        {"id":"s013_003","category":"主食","name":"炒麵","price":35},
+        {"id":"s013_004","category":"主食","name":"腳庫飯（附筍絲）","price":65},
+        {"id":"s013_005","category":"主食","name":"排骨飯（附筍絲）","price":65},
+        {"id":"s013_006","category":"主食","name":"腳筋飯（附筍絲）","price":70},
+        {"id":"s013_007","category":"主食","name":"白飯","price":15},
+
+        {"id":"s013_008","category":"便當","name":"腳庫便當","price":90},
+        {"id":"s013_009","category":"便當","name":"滷排骨便當","price":90},
+        {"id":"s013_010","category":"便當","name":"炸排骨便當","price":90},
+        {"id":"s013_011","category":"便當","name":"雞腿便當","price":90},
+        {"id":"s013_012","category":"便當","name":"照燒雞腿便當","price":90},
+        {"id":"s013_013","category":"便當","name":"腳筋便當","price":90},
+        {"id":"s013_014","category":"便當","name":"滷肉飯便當","price":70},
+        {"id":"s013_015","category":"便當","name":"菜飯便當","price":60},
+
+        {"id":"s013_016","category":"小菜","name":"滷蛋","price":15},
+        {"id":"s013_017","category":"小菜","name":"油豆腐","price":15},
+        {"id":"s013_018","category":"小菜","name":"白菜滷","price":30},
+        {"id":"s013_019","category":"小菜","name":"滷筍絲","price":30},
+        {"id":"s013_020","category":"小菜","name":"排骨（炸）","price":50},
+        {"id":"s013_021","category":"小菜","name":"排骨（滷）","price":50},
+        {"id":"s013_022","category":"小菜","name":"腿庫","price":50},
+        {"id":"s013_023","category":"小菜","name":"雞腿","price":50},
+
+        {"id":"s013_024","category":"湯品","name":"豬血湯","price":20},
+        {"id":"s013_025","category":"湯品","name":"豆腐湯","price":20},
+        {"id":"s013_026","category":"湯品","name":"貢丸湯","price":20},
+        {"id":"s013_027","category":"湯品","name":"味噌湯","price":20}
+      ]
+    },
+    {
+      "id": "store_014",
+      "name": "林記飯館",
+      "phone": ["049-232-3455"],
+      "rules": [
+        "滿500元外送",
+        "便當附滷蛋",
+        "燉盅湯品每日限量",
+        "精緻小菜任選3盤100元"
+      ],
+      "items": [
+        {"id":"s014_001","category":"便當","name":"招牌滷肉飯便當","price":90},
+        {"id":"s014_002","category":"便當","name":"瘦肉滷肉便當","price":90},
+        {"id":"s014_003","category":"便當","name":"雞肉滷肉便當","price":90},
+        {"id":"s014_004","category":"便當","name":"五香焢肉便當","price":100},
+        {"id":"s014_005","category":"便當","name":"香滷排骨便當","price":100},
+        {"id":"s014_006","category":"便當","name":"古早味雞腿便當","price":110},
+
+        {"id":"s014_007","category":"燉盅湯品","name":"苦瓜排骨湯","price":60},
+        {"id":"s014_008","category":"燉盅湯品","name":"金針排骨湯","price":60},
+        {"id":"s014_009","category":"燉盅湯品","name":"蛤蠣雞湯","price":60},
+        {"id":"s014_010","category":"燉盅湯品","name":"香菇雞湯","price":60},
+        {"id":"s014_011","category":"燉盅湯品","name":"蒜頭雞湯","price":60},
+
+        {"id":"s014_012","category":"飯食","name":"招牌滷肉飯（大）","price":55},
+        {"id":"s014_013","category":"飯食","name":"招牌滷肉飯（小）","price":40},
+        {"id":"s014_014","category":"飯食","name":"瘦肉滷肉飯（大）","price":55},
+        {"id":"s014_015","category":"飯食","name":"瘦肉滷肉飯（小）","price":40},
+        {"id":"s014_016","category":"飯食","name":"雞肉滷肉飯","price":65},
+        {"id":"s014_017","category":"飯食","name":"五香焢肉飯","price":70},
+        {"id":"s014_018","category":"飯食","name":"香滷排骨飯","price":70},
+        {"id":"s014_019","category":"飯食","name":"古早味雞腿飯","price":75},
+        {"id":"s014_020","category":"飯食","name":"白飯","price":15},
+
+        {"id":"s014_021","category":"麵食","name":"滷肉乾麵（大）","price":65},
+        {"id":"s014_022","category":"麵食","name":"滷肉乾麵（小）","price":40},
+        {"id":"s014_023","category":"麵食","name":"滷肉粄條（大）","price":65},
+        {"id":"s014_024","category":"麵食","name":"滷肉粄條（小）","price":40},
+        {"id":"s014_025","category":"麵食","name":"滷肉冬粉（大）","price":65},
+        {"id":"s014_026","category":"麵食","name":"滷肉冬粉（小）","price":40},
+
+        {"id":"s014_027","category":"小菜","name":"滷蛋","price":15},
+        {"id":"s014_028","category":"小菜","name":"油豆腐（2個）","price":15},
+        {"id":"s014_029","category":"小菜","name":"滷豆腐","price":25},
+        {"id":"s014_030","category":"小菜","name":"白菜滷","price":35},
+        {"id":"s014_031","category":"小菜","name":"滷筍絲","price":35},
+        {"id":"s014_032","category":"小菜","name":"梅干菜","price":35},
+        {"id":"s014_033","category":"小菜","name":"焢肉","price":50},
+        {"id":"s014_034","category":"小菜","name":"排骨","price":50},
+        {"id":"s014_035","category":"小菜","name":"雞腿","price":60},
+        {"id":"s014_036","category":"小菜","name":"隔間肉","price":50},
+        {"id":"s014_037","category":"小菜","name":"燙青菜","price":40},
+
+        {"id":"s014_038","category":"精緻小菜","name":"煙燻豬頭皮","price":35},
+        {"id":"s014_039","category":"精緻小菜","name":"黃金泡菜","price":35},
+        {"id":"s014_040","category":"精緻小菜","name":"醋溜雲耳","price":35},
+        {"id":"s014_041","category":"精緻小菜","name":"涼拌小黃瓜","price":35},
+        {"id":"s014_042","category":"精緻小菜","name":"小魚乾花生","price":35},
+
+        {"id":"s014_043","category":"滷味","name":"豆皮","price":25},
+        {"id":"s014_044","category":"滷味","name":"海帶","price":25},
+        {"id":"s014_045","category":"滷味","name":"大豆干","price":25},
+        {"id":"s014_046","category":"滷味","name":"小豆干","price":25},
+        {"id":"s014_047","category":"滷味","name":"豆包","price":25},
+        {"id":"s014_048","category":"滷味","name":"豬頭皮","price":25},
+        {"id":"s014_049","category":"滷味","name":"米血","price":25},
+        {"id":"s014_050","category":"滷味","name":"百頁豆腐","price":35}
+      ],
+      "options": [
+        {"id":"s014_opt_001","name":"精緻小菜優惠","values":["任選3盤100元"]}
+      ]
+    },
+    {
+      "id": "store_015",
+      "name": "華園池上飯包",
+      "phone": ["049-2357090"],
+      "items": [
+        {"id":"s015_001","category":"飯包","name":"招牌飯","price":105},
+        {"id":"s015_002","category":"飯包","name":"比目魚飯","price":130},
+        {"id":"s015_003","category":"飯包","name":"雞翅飯","price":100},
+        {"id":"s015_004","category":"飯包","name":"雞排飯","price":125},
+        {"id":"s015_005","category":"飯包","name":"排骨飯","price":110},
+        {"id":"s015_006","category":"飯包","name":"雞腿飯","price":145},
+        {"id":"s015_007","category":"飯包","name":"爌肉飯","price":120},
+        {"id":"s015_008","category":"飯包","name":"燒肉飯","price":110},
+        {"id":"s015_009","category":"飯包","name":"鰻魚飯","price":220}
+      ]
+    }
+  ]
+}
